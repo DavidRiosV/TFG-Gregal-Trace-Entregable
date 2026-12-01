@@ -1,0 +1,28 @@
+# Entorno y Python
+myvenv/
+venv/
+__pycache__/
+*.pyc
+
+# Bases de datos locales
+db.sqlite3
+db_antes_prueba.sqlite3
+
+# Claves y configuración privada
+.env
+.env.docker
+
+# Datos reales de la empresa (nunca se publican)
+gestion/fixtures/usuarios.json
+gestion/fixtures/datos_gregal.json
+gestion/fixtures/catalogo.json
+generar_prueba.py
+
+# Archivos subidos (albaranes) y estáticos recogidos
+media/
+/static/
+
+# Editor y sistema
+.vscode/
+desktop.ini
+Thumbs.db
