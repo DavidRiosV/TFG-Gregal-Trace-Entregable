@@ -1,445 +1,5 @@
 [
   {
-    "model": "gestion.material",
-    "pk": 3,
-    "fields": {
-      "nombre": "Tubería multicapa 16 mm",
-      "categoria": "FON",
-      "grupo": "Tuberías",
-      "unidad": "M",
-      "precio": "2.10"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 4,
-    "fields": {
-      "nombre": "Tubería multicapa 20 mm",
-      "categoria": "FON",
-      "grupo": "Tuberías",
-      "unidad": "M",
-      "precio": "2.90"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 5,
-    "fields": {
-      "nombre": "Tubería PPR 25 mm",
-      "categoria": "FON",
-      "grupo": "Tuberías",
-      "unidad": "M",
-      "precio": "3.40"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 6,
-    "fields": {
-      "nombre": "Tubería PVC evacuación 40 mm",
-      "categoria": "FON",
-      "grupo": "Tuberías",
-      "unidad": "M",
-      "precio": "2.60"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 7,
-    "fields": {
-      "nombre": "Válvula de esfera 1/2\"",
-      "categoria": "FON",
-      "grupo": "Válvulas",
-      "unidad": "UD",
-      "precio": "7.50"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 8,
-    "fields": {
-      "nombre": "Válvula de esfera 3/4\"",
-      "categoria": "FON",
-      "grupo": "Válvulas",
-      "unidad": "UD",
-      "precio": "9.80"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 9,
-    "fields": {
-      "nombre": "Válvula de retención 1\"",
-      "categoria": "FON",
-      "grupo": "Válvulas",
-      "unidad": "UD",
-      "precio": "14.20"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 10,
-    "fields": {
-      "nombre": "Codo latón 1/2\"",
-      "categoria": "FON",
-      "grupo": "Accesorios",
-      "unidad": "UD",
-      "precio": "2.40"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 11,
-    "fields": {
-      "nombre": "Manguito PPR 25 mm",
-      "categoria": "FON",
-      "grupo": "Accesorios",
-      "unidad": "UD",
-      "precio": "0.90"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 12,
-    "fields": {
-      "nombre": "Te PPR 25 mm",
-      "categoria": "FON",
-      "grupo": "Accesorios",
-      "unidad": "UD",
-      "precio": "1.20"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 13,
-    "fields": {
-      "nombre": "Grifo monomando lavabo",
-      "categoria": "FON",
-      "grupo": "Sanitarios y grifería",
-      "unidad": "UD",
-      "precio": "64.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 14,
-    "fields": {
-      "nombre": "Cisterna empotrada",
-      "categoria": "FON",
-      "grupo": "Sanitarios y grifería",
-      "unidad": "UD",
-      "precio": "118.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 15,
-    "fields": {
-      "nombre": "Termo eléctrico 80 l",
-      "categoria": "CAL",
-      "grupo": "Calderas y termos",
-      "unidad": "UD",
-      "precio": "245.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 16,
-    "fields": {
-      "nombre": "Caldera de condensación 25 kW",
-      "categoria": "CAL",
-      "grupo": "Calderas y termos",
-      "unidad": "UD",
-      "precio": "1320.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 17,
-    "fields": {
-      "nombre": "Vaso de expansión 8 l",
-      "categoria": "CAL",
-      "grupo": "Vasos de expansión",
-      "unidad": "UD",
-      "precio": "32.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 18,
-    "fields": {
-      "nombre": "Vaso de expansión 18 l",
-      "categoria": "CAL",
-      "grupo": "Vasos de expansión",
-      "unidad": "UD",
-      "precio": "46.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 19,
-    "fields": {
-      "nombre": "Radiador de aluminio 600 mm (elemento)",
-      "categoria": "CAL",
-      "grupo": "Radiadores",
-      "unidad": "UD",
-      "precio": "11.50"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 20,
-    "fields": {
-      "nombre": "Purgador automático 1/2\"",
-      "categoria": "CAL",
-      "grupo": "Radiadores",
-      "unidad": "UD",
-      "precio": "8.90"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 21,
-    "fields": {
-      "nombre": "Split pared 3,5 kW",
-      "categoria": "CLI",
-      "grupo": "Aire acondicionado",
-      "unidad": "UD",
-      "precio": "690.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 22,
-    "fields": {
-      "nombre": "Bomba de calor aerotermia 8 kW",
-      "categoria": "CLI",
-      "grupo": "Aire acondicionado",
-      "unidad": "UD",
-      "precio": "4100.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 23,
-    "fields": {
-      "nombre": "Juego de ménsulas para unidad exterior",
-      "categoria": "CLI",
-      "grupo": "Soportes",
-      "unidad": "UD",
-      "precio": "19.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 24,
-    "fields": {
-      "nombre": "Silentblocks (juego de 4)",
-      "categoria": "CLI",
-      "grupo": "Soportes",
-      "unidad": "UD",
-      "precio": "9.50"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 25,
-    "fields": {
-      "nombre": "Tubería frigorífica 1/4\"-3/8\"",
-      "categoria": "CLI",
-      "grupo": "Tuberías frigoríficas",
-      "unidad": "M",
-      "precio": "9.80"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 26,
-    "fields": {
-      "nombre": "Tubo de desagüe condensados 20 mm",
-      "categoria": "CLI",
-      "grupo": "Tuberías frigoríficas",
-      "unidad": "M",
-      "precio": "1.10"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 27,
-    "fields": {
-      "nombre": "Cable 3x1,5 mm² libre de halógenos",
-      "categoria": "ELE",
-      "grupo": "Cables",
-      "unidad": "M",
-      "precio": "0.95"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 28,
-    "fields": {
-      "nombre": "Cable 3x2,5 mm² libre de halógenos",
-      "categoria": "ELE",
-      "grupo": "Cables",
-      "unidad": "M",
-      "precio": "1.45"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 29,
-    "fields": {
-      "nombre": "Cable 5x6 mm²",
-      "categoria": "ELE",
-      "grupo": "Cables",
-      "unidad": "M",
-      "precio": "5.30"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 30,
-    "fields": {
-      "nombre": "Magnetotérmico 2P 16 A",
-      "categoria": "ELE",
-      "grupo": "Protecciones",
-      "unidad": "UD",
-      "precio": "12.40"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 31,
-    "fields": {
-      "nombre": "Diferencial 2P 40 A 30 mA",
-      "categoria": "ELE",
-      "grupo": "Protecciones",
-      "unidad": "UD",
-      "precio": "38.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 32,
-    "fields": {
-      "nombre": "Enchufe estanco IP55",
-      "categoria": "ELE",
-      "grupo": "Mecanismos",
-      "unidad": "UD",
-      "precio": "11.80"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 33,
-    "fields": {
-      "nombre": "Interruptor conmutado",
-      "categoria": "ELE",
-      "grupo": "Mecanismos",
-      "unidad": "UD",
-      "precio": "6.20"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 34,
-    "fields": {
-      "nombre": "Panel fotovoltaico 450 Wp",
-      "categoria": "SOL",
-      "grupo": "Paneles",
-      "unidad": "UD",
-      "precio": "145.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 35,
-    "fields": {
-      "nombre": "Estructura coplanar para 4 paneles",
-      "categoria": "SOL",
-      "grupo": "Paneles",
-      "unidad": "UD",
-      "precio": "210.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 36,
-    "fields": {
-      "nombre": "Inversor híbrido 5 kW",
-      "categoria": "SOL",
-      "grupo": "Inversores y baterías",
-      "unidad": "UD",
-      "precio": "1250.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 37,
-    "fields": {
-      "nombre": "Batería de litio 5 kWh",
-      "categoria": "SOL",
-      "grupo": "Inversores y baterías",
-      "unidad": "UD",
-      "precio": "1890.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 38,
-    "fields": {
-      "nombre": "Termostato digital wifi",
-      "categoria": "DOM",
-      "grupo": "Termostatos",
-      "unidad": "UD",
-      "precio": "89.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 39,
-    "fields": {
-      "nombre": "Clorador salino 20 g/h",
-      "categoria": "PIS",
-      "grupo": "Tratamiento de agua",
-      "unidad": "UD",
-      "precio": "640.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 40,
-    "fields": {
-      "nombre": "Sal para piscina 25 kg",
-      "categoria": "PIS",
-      "grupo": "Tratamiento de agua",
-      "unidad": "UD",
-      "precio": "7.20"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 41,
-    "fields": {
-      "nombre": "Hora Oficial",
-      "categoria": "MOB",
-      "grupo": "Horas",
-      "unidad": "H",
-      "precio": "30.00"
-    }
-  },
-  {
-    "model": "gestion.material",
-    "pk": 42,
-    "fields": {
-      "nombre": "Hora Pareja",
-      "categoria": "MOB",
-      "grupo": "Horas",
-      "unidad": "H",
-      "precio": "50.00"
-    }
-  },
-  {
     "model": "gestion.usuario",
     "pk": 1,
     "fields": {
@@ -664,6 +224,222 @@
     }
   },
   {
+    "model": "gestion.categoria",
+    "pk": "CAL",
+    "fields": {
+      "nombre": "Calefacción y ACS",
+      "orden": 20
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "CLI",
+    "fields": {
+      "nombre": "Climatización y ventilación",
+      "orden": 30
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "DOM",
+    "fields": {
+      "nombre": "Domótica y control",
+      "orden": 60
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "ELE",
+    "fields": {
+      "nombre": "Electricidad",
+      "orden": 40
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "FON",
+    "fields": {
+      "nombre": "Fontanería y saneamiento",
+      "orden": 10
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "MOB",
+    "fields": {
+      "nombre": "Mano de obra y servicios",
+      "orden": 80
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "OTR",
+    "fields": {
+      "nombre": "Otros",
+      "orden": 90
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "PIS",
+    "fields": {
+      "nombre": "Piscina y tratamiento de agua",
+      "orden": 70
+    }
+  },
+  {
+    "model": "gestion.categoria",
+    "pk": "SOL",
+    "fields": {
+      "nombre": "Solar fotovoltaica",
+      "orden": 50
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 1,
+    "fields": {
+      "nombre": "Horas",
+      "categoria": "MOB"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 2,
+    "fields": {
+      "nombre": "Tuberías",
+      "categoria": "FON"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 3,
+    "fields": {
+      "nombre": "Válvulas",
+      "categoria": "FON"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 4,
+    "fields": {
+      "nombre": "Accesorios",
+      "categoria": "FON"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 5,
+    "fields": {
+      "nombre": "Sanitarios y grifería",
+      "categoria": "FON"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 6,
+    "fields": {
+      "nombre": "Calderas y termos",
+      "categoria": "CAL"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 7,
+    "fields": {
+      "nombre": "Vasos de expansión",
+      "categoria": "CAL"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 8,
+    "fields": {
+      "nombre": "Radiadores",
+      "categoria": "CAL"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 9,
+    "fields": {
+      "nombre": "Aire acondicionado",
+      "categoria": "CLI"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 10,
+    "fields": {
+      "nombre": "Soportes",
+      "categoria": "CLI"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 11,
+    "fields": {
+      "nombre": "Tuberías frigoríficas",
+      "categoria": "CLI"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 12,
+    "fields": {
+      "nombre": "Cables",
+      "categoria": "ELE"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 13,
+    "fields": {
+      "nombre": "Protecciones",
+      "categoria": "ELE"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 14,
+    "fields": {
+      "nombre": "Mecanismos",
+      "categoria": "ELE"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 15,
+    "fields": {
+      "nombre": "Paneles",
+      "categoria": "SOL"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 16,
+    "fields": {
+      "nombre": "Inversores y baterías",
+      "categoria": "SOL"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 17,
+    "fields": {
+      "nombre": "Termostatos",
+      "categoria": "DOM"
+    }
+  },
+  {
+    "model": "gestion.tipo",
+    "pk": 18,
+    "fields": {
+      "nombre": "Tratamiento de agua",
+      "categoria": "PIS"
+    }
+  },
+  {
     "model": "gestion.proyecto",
     "pk": 1,
     "fields": {
@@ -676,7 +452,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-11-16"
     }
   },
   {
@@ -692,7 +469,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-11-16"
     }
   },
   {
@@ -708,7 +486,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -724,7 +503,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-13"
     }
   },
   {
@@ -740,7 +520,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -756,7 +537,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -772,7 +554,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -788,7 +571,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -804,7 +588,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-12"
     }
   },
   {
@@ -820,7 +605,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-11-26"
     }
   },
   {
@@ -836,7 +622,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-17"
     }
   },
   {
@@ -852,7 +639,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-07"
     }
   },
   {
@@ -868,7 +656,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -884,7 +673,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -900,7 +690,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -916,7 +707,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -932,7 +724,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-04"
     }
   },
   {
@@ -948,7 +741,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-10"
     }
   },
   {
@@ -964,7 +758,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -980,7 +775,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": "2026-12-11"
     }
   },
   {
@@ -996,7 +792,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1012,7 +809,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1028,7 +826,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1044,7 +843,8 @@
       "tipo_destino": "",
       "creado_por": [
         "oficina"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1060,7 +860,8 @@
       "tipo_destino": "INT",
       "creado_por": [
         "tomeu"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1076,7 +877,8 @@
       "tipo_destino": "INT",
       "creado_por": [
         "xisco"
-      ]
+      ],
+      "fecha_entrega": null
     }
   },
   {
@@ -1092,7 +894,448 @@
       "tipo_destino": "OBR",
       "creado_por": [
         "xisco"
-      ]
+      ],
+      "fecha_entrega": null
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 3,
+    "fields": {
+      "nombre": "Tubería multicapa 16 mm",
+      "categoria": "FON",
+      "tipo": 2,
+      "unidad": "M",
+      "precio": "2.10"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 4,
+    "fields": {
+      "nombre": "Tubería multicapa 20 mm",
+      "categoria": "FON",
+      "tipo": 2,
+      "unidad": "M",
+      "precio": "2.90"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 5,
+    "fields": {
+      "nombre": "Tubería PPR 25 mm",
+      "categoria": "FON",
+      "tipo": 2,
+      "unidad": "M",
+      "precio": "3.40"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 6,
+    "fields": {
+      "nombre": "Tubería PVC evacuación 40 mm",
+      "categoria": "FON",
+      "tipo": 2,
+      "unidad": "M",
+      "precio": "2.60"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 7,
+    "fields": {
+      "nombre": "Válvula de esfera 1/2\"",
+      "categoria": "FON",
+      "tipo": 3,
+      "unidad": "UD",
+      "precio": "7.50"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 8,
+    "fields": {
+      "nombre": "Válvula de esfera 3/4\"",
+      "categoria": "FON",
+      "tipo": 3,
+      "unidad": "UD",
+      "precio": "9.80"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 9,
+    "fields": {
+      "nombre": "Válvula de retención 1\"",
+      "categoria": "FON",
+      "tipo": 3,
+      "unidad": "UD",
+      "precio": "14.20"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 10,
+    "fields": {
+      "nombre": "Codo latón 1/2\"",
+      "categoria": "FON",
+      "tipo": 4,
+      "unidad": "UD",
+      "precio": "2.40"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 11,
+    "fields": {
+      "nombre": "Manguito PPR 25 mm",
+      "categoria": "FON",
+      "tipo": 4,
+      "unidad": "UD",
+      "precio": "0.90"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 12,
+    "fields": {
+      "nombre": "Te PPR 25 mm",
+      "categoria": "FON",
+      "tipo": 4,
+      "unidad": "UD",
+      "precio": "1.20"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 13,
+    "fields": {
+      "nombre": "Grifo monomando lavabo",
+      "categoria": "FON",
+      "tipo": 5,
+      "unidad": "UD",
+      "precio": "64.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 14,
+    "fields": {
+      "nombre": "Cisterna empotrada",
+      "categoria": "FON",
+      "tipo": 5,
+      "unidad": "UD",
+      "precio": "118.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 15,
+    "fields": {
+      "nombre": "Termo eléctrico 80 l",
+      "categoria": "CAL",
+      "tipo": 6,
+      "unidad": "UD",
+      "precio": "245.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 16,
+    "fields": {
+      "nombre": "Caldera de condensación 25 kW",
+      "categoria": "CAL",
+      "tipo": 6,
+      "unidad": "UD",
+      "precio": "1320.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 17,
+    "fields": {
+      "nombre": "Vaso de expansión 8 l",
+      "categoria": "CAL",
+      "tipo": 7,
+      "unidad": "UD",
+      "precio": "32.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 18,
+    "fields": {
+      "nombre": "Vaso de expansión 18 l",
+      "categoria": "CAL",
+      "tipo": 7,
+      "unidad": "UD",
+      "precio": "46.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 19,
+    "fields": {
+      "nombre": "Radiador de aluminio 600 mm (elemento)",
+      "categoria": "CAL",
+      "tipo": 8,
+      "unidad": "UD",
+      "precio": "11.50"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 20,
+    "fields": {
+      "nombre": "Purgador automático 1/2\"",
+      "categoria": "CAL",
+      "tipo": 8,
+      "unidad": "UD",
+      "precio": "8.90"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 21,
+    "fields": {
+      "nombre": "Split pared 3,5 kW",
+      "categoria": "CLI",
+      "tipo": 9,
+      "unidad": "UD",
+      "precio": "690.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 22,
+    "fields": {
+      "nombre": "Bomba de calor aerotermia 8 kW",
+      "categoria": "CLI",
+      "tipo": 9,
+      "unidad": "UD",
+      "precio": "4100.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 23,
+    "fields": {
+      "nombre": "Juego de ménsulas para unidad exterior",
+      "categoria": "CLI",
+      "tipo": 10,
+      "unidad": "UD",
+      "precio": "19.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 24,
+    "fields": {
+      "nombre": "Silentblocks (juego de 4)",
+      "categoria": "CLI",
+      "tipo": 10,
+      "unidad": "UD",
+      "precio": "9.50"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 25,
+    "fields": {
+      "nombre": "Tubería frigorífica 1/4\"-3/8\"",
+      "categoria": "CLI",
+      "tipo": 11,
+      "unidad": "M",
+      "precio": "9.80"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 26,
+    "fields": {
+      "nombre": "Tubo de desagüe condensados 20 mm",
+      "categoria": "CLI",
+      "tipo": 11,
+      "unidad": "M",
+      "precio": "1.10"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 27,
+    "fields": {
+      "nombre": "Cable 3x1,5 mm² libre de halógenos",
+      "categoria": "ELE",
+      "tipo": 12,
+      "unidad": "M",
+      "precio": "0.95"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 28,
+    "fields": {
+      "nombre": "Cable 3x2,5 mm² libre de halógenos",
+      "categoria": "ELE",
+      "tipo": 12,
+      "unidad": "M",
+      "precio": "1.45"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 29,
+    "fields": {
+      "nombre": "Cable 5x6 mm²",
+      "categoria": "ELE",
+      "tipo": 12,
+      "unidad": "M",
+      "precio": "5.30"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 30,
+    "fields": {
+      "nombre": "Magnetotérmico 2P 16 A",
+      "categoria": "ELE",
+      "tipo": 13,
+      "unidad": "UD",
+      "precio": "12.40"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 31,
+    "fields": {
+      "nombre": "Diferencial 2P 40 A 30 mA",
+      "categoria": "ELE",
+      "tipo": 13,
+      "unidad": "UD",
+      "precio": "38.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 32,
+    "fields": {
+      "nombre": "Enchufe estanco IP55",
+      "categoria": "ELE",
+      "tipo": 14,
+      "unidad": "UD",
+      "precio": "11.80"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 33,
+    "fields": {
+      "nombre": "Interruptor conmutado",
+      "categoria": "ELE",
+      "tipo": 14,
+      "unidad": "UD",
+      "precio": "6.20"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 34,
+    "fields": {
+      "nombre": "Panel fotovoltaico 450 Wp",
+      "categoria": "SOL",
+      "tipo": 15,
+      "unidad": "UD",
+      "precio": "145.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 35,
+    "fields": {
+      "nombre": "Estructura coplanar para 4 paneles",
+      "categoria": "SOL",
+      "tipo": 15,
+      "unidad": "UD",
+      "precio": "210.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 36,
+    "fields": {
+      "nombre": "Inversor híbrido 5 kW",
+      "categoria": "SOL",
+      "tipo": 16,
+      "unidad": "UD",
+      "precio": "1250.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 37,
+    "fields": {
+      "nombre": "Batería de litio 5 kWh",
+      "categoria": "SOL",
+      "tipo": 16,
+      "unidad": "UD",
+      "precio": "1890.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 38,
+    "fields": {
+      "nombre": "Termostato digital wifi",
+      "categoria": "DOM",
+      "tipo": 17,
+      "unidad": "UD",
+      "precio": "89.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 39,
+    "fields": {
+      "nombre": "Clorador salino 20 g/h",
+      "categoria": "PIS",
+      "tipo": 18,
+      "unidad": "UD",
+      "precio": "640.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 40,
+    "fields": {
+      "nombre": "Sal para piscina 25 kg",
+      "categoria": "PIS",
+      "tipo": 18,
+      "unidad": "UD",
+      "precio": "7.20"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 41,
+    "fields": {
+      "nombre": "Hora Oficial",
+      "categoria": "MOB",
+      "tipo": 1,
+      "unidad": "H",
+      "precio": "30.00"
+    }
+  },
+  {
+    "model": "gestion.material",
+    "pk": 42,
+    "fields": {
+      "nombre": "Hora Pareja",
+      "categoria": "MOB",
+      "tipo": 1,
+      "unidad": "H",
+      "precio": "50.00"
     }
   },
   {
