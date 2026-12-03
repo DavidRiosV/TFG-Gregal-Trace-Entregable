@@ -4,9 +4,9 @@ Aplicación web con Django para **Instalaciones Gregal** (Gregal Ingeniería de 
 
 Sirve para que los trabajadores registren el material y las horas que gastan en cada obra, intervención o mantenimiento, y para que la oficina controle lo que cuesta cada trabajo.
 
-## Estado: Hito 2 — Primera versión funcional
+## Estado: Hito 3 — Segunda versión funcional
 
-Inicio de sesión obligatorio, registro, permisos por rol, sesión, gestión de proyectos y urgencias. Los documentos de cada hito están en `docs/`.
+Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálogo de materiales para Oficina y despliegue con Docker (Django + Gunicorn + PostgreSQL + Nginx). Los documentos de cada hito están en `docs/`.
 
 ## Hitos
 
@@ -15,6 +15,15 @@ Inicio de sesión obligatorio, registro, permisos por rol, sesión, gestión de 
 | 0 | `hito-0` | Propuesta del proyecto |
 | 1 | `hito-1` | Esqueleto: modelo de datos, inicio, listados y detalle de proyectos |
 | 2 | `hito-2` | Login, registro, permisos por rol, sesión, gestión de proyectos y urgencias |
+| 3 | `hito-3` | Apuntes, notas, citas, albaranes, catálogo de materiales y Docker |
+
+## Tecnologías
+
+- Python 3.12 y Django 5.1
+- SQLite en desarrollo y en PythonAnywhere; PostgreSQL 16 en Docker
+- django-environ para leer la configuración del archivo `.env`
+- Docker y Docker Compose, con Gunicorn como servidor de la aplicación y Nginx delante
+- HTML, CSS y JavaScript propios, con diseño adaptado a móvil
 
 ## Hito 1 — Esqueleto del proyecto
 
@@ -24,34 +33,117 @@ Inicio de sesión obligatorio, registro, permisos por rol, sesión, gestión de 
 - Inicio con las secciones Obras, Intervenciones y Mantenimientos y sus contadores.
 - Listado de cada sección con buscador y filtro por estado, y detalle de cada proyecto con sus apuntes y el total de horas.
 
-### Puesta en marcha
-
-    python -m venv myvenv
-    myvenv\Scripts\activate
-    pip install -r requirements.txt
-    python manage.py migrate
-    python manage.py loaddata grupos datos_prueba
-    python manage.py runserver
-
-Los datos de `datos_prueba` son inventados; los datos reales de la empresa no se publican.
-
 ## Hito 2 — Primera versión funcional
 
 - Inicio de sesión obligatorio y registro de operarios.
 - Roles Operario y Oficina con los grupos y permisos de Django (`grupos.json`).
 - Sesión: hora de entrada en el menú y «Seguir con» el último proyecto abierto.
-- Oficina crea, edita y borra proyectos, con fecha de entrega, y los marca como terminados o en proceso.
+- Oficina crea, edita y borra proyectos y los marca como terminados o en proceso.
 - Urgencias: cualquier trabajador abre un trabajo que no está dado de alta; al terminarla pasa a obra, intervención o mantenimiento con sus apuntes.
 - Familias (`Categoria`) y tipos (`Tipo`) de material como modelos propios.
 - La `SECRET_KEY` y el modo `DEBUG` se leen del archivo `.env` (django-environ).
 
-### Puesta en marcha
+## Hito 3 — Segunda versión funcional
 
-Igual que en el Hito 1, pero antes de `migrate` hay que copiar `.env.example` como `.env` y poner una `SECRET_KEY` propia:
+### Apuntes de horas y material
+- Desde el detalle del proyecto: los operarios apuntan sus horas con un selector de horas y minutos; el material lo apunta Oficina eligiendo familia, tipo y material del catálogo.
+- El precio se guarda en el apunte al crearlo: si después cambia el catálogo, los apuntes antiguos no cambian.
+- Editar, eliminar y **repetir** un apunte (lo vuelve a apuntar con fecha de hoy). El operario solo toca sus apuntes de horas; Oficina, todos.
+- El coste del proyecto solo lo ve Oficina. En un proyecto terminado ya no se apunta nada.
 
-    copy .env.example .env
+### Notas, citas y albaranes
+- **Notas** de texto en cada proyecto: las escribe cualquiera; cada uno borra las suyas y Oficina, todas.
+- **Citas** (visita, entrega, revisión…) con fecha, hora opcional y motivo. Sustituyen a la fecha de entrega del Hito 2 (la migración convierte las fechas que había en citas). Los listados se ordenan por la próxima cita y avisan en ámbar si es hoy o mañana.
+- **Albaranes** en PDF: los sube cualquiera y los borra Oficina. Se abren a través de una vista con permiso, nunca desde una URL pública de `/media/`. Oficina tiene un apartado Albaranes con todos los proyectos que tienen alguno.
 
-Usuarios de prueba: `oficina` / `Gregal-Oficina-26` (Oficina) y `joan` / `Prueba2026` (Operario).
+### Catálogo de materiales (Oficina)
+- Listado con buscador que no distingue tildes ni mayúsculas, filtros por familia, tipo y clase (principal, accesorio, soporte) y orden por columnas.
+- Crear, editar y eliminar materiales, familias y tipos. No se puede borrar un material con apuntes ni una familia con materiales (`on_delete=PROTECT`).
+
+### Otros cambios
+- Datos nuevos: cliente del proyecto, proveedor y clase del material y descripción del albarán, con sugerencias de los valores ya escritos (`<datalist>`).
+- La configuración de hosts y base de datos también se lee del `.env` (`ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`).
+- Datos de prueba ampliados con catálogo, apuntes, notas y citas.
+
+## Usuarios y permisos
+
+| Rol | Grupo | Qué puede hacer |
+|---|---|---|
+| Operario | `Operarios` | Ver los proyectos, apuntar sus horas, escribir notas, subir albaranes y abrir urgencias |
+| Oficina | `Oficina` | Todo lo anterior y además gestionar proyectos, material, citas, albaranes y el catálogo |
+| Administrador | superusuario | Panel de administración de Django (`/admin/`) |
+
+Cada vista lleva `@permission_required` y las plantillas solo muestran los botones que el usuario puede usar (`perms`).
+
+## Puesta en marcha (en local, sin Docker)
+
+    python -m venv myvenv
+    myvenv\Scripts\activate          (Linux: source myvenv/bin/activate)
+    pip install -r requirements.txt
+    copy .env.example .env           (Linux: cp .env.example .env)
+
+Pon una `SECRET_KEY` propia en el `.env` y después:
+
+    python manage.py migrate
+    python manage.py loaddata grupos datos_prueba
+    python manage.py runserver
+
+- `grupos` crea los grupos `Operarios` y `Oficina` con sus permisos. Sin ellos el registro falla.
+- `datos_prueba` carga un catálogo de ejemplo, proyectos, apuntes, notas y citas inventados, y estos usuarios:
+
+| Rol | Usuario | Contraseña |
+|---|---|---|
+| Oficina | `oficina` | `Gregal-Oficina-26` |
+| Operarios | `joan`, `miquel`, `aina`, `tomeu`, `xisco`, `laura` | `Prueba2026` |
+
+Los datos reales de la empresa no se publican: todo lo de `datos_prueba` es inventado.
+
+Variables opcionales del `.env`:
+
+| Variable | Para qué | Por defecto |
+|---|---|---|
+| `ALLOWED_HOSTS` | Direcciones desde las que se abre la web, separadas por comas | `127.0.0.1,localhost,davidrv.pythonanywhere.com` |
+| `CSRF_TRUSTED_ORIGINS` | Webs de confianza para los formularios cuando hay Nginx o HTTPS | vacío |
+| `DATABASE_URL` | Base de datos | `sqlite:///db.sqlite3` |
+
+## Despliegue con Docker
+
+Tres contenedores, con la misma arquitectura del despliegue en la nube (PostgreSQL + Gunicorn + Nginx), pero cada pieza en su contenedor:
+
+    Navegador ──► nginx (puerto 8080) ──► web: Django + Gunicorn (puerto 8000) ──► db: PostgreSQL 16
+                    └─ sirve /static/ directamente
+
+| Archivo | Contenido |
+|---|---|
+| `Dockerfile` | Imagen de la web: Python 3.12, instala `requirements.txt`, copia el proyecto y arranca Gunicorn |
+| `docker-compose.yml` | Los contenedores `db`, `web` y `nginx`, sus volúmenes (`datos_db`, `estaticos`, `media`) y el orden de arranque |
+| `docker/nginx.conf` | Nginx como proxy inverso |
+| `.dockerignore` | Lo que no entra en la imagen: entorno virtual, `.env`, base de datos local y datos reales |
+| `.env.docker.example` | Plantilla de las variables de Docker |
+
+### Pasos
+
+Requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (en Windows, con WSL 2).
+
+    git clone https://github.com/DavidRiosV/TFG-Gregal-Trace-Entregable.git
+    cd TFG-Gregal-Trace-Entregable
+    copy .env.docker.example .env.docker
+    docker compose up -d --build
+    docker compose exec web python manage.py loaddata grupos datos_prueba
+
+Antes de `docker compose up`, cambia en `.env.docker` la `SECRET_KEY` y la contraseña de PostgreSQL (la misma en `POSTGRES_PASSWORD` y en `DATABASE_URL`). Después abre **http://localhost:8080**.
+
+| Comando | Para qué |
+|---|---|
+| `docker compose ps` | Estado de los contenedores (`db` debe salir *healthy*) |
+| `docker compose logs web` | Registro de Django y Gunicorn |
+| `docker compose down` | Parar (los datos se conservan en los volúmenes) |
+| `docker compose down -v` | Parar y borrar también los datos |
+
+- En Docker la web funciona con `DEBUG=False` y los estáticos los sirve Nginx.
+- `.env.docker` tiene claves y no se sube a GitHub.
+- Los albaranes se guardan en el volumen `media` y Nginx no los publica: solo se abren desde la aplicación con la sesión iniciada.
+- La versión pública sigue en PythonAnywhere (https://davidrv.pythonanywhere.com), que no ejecuta contenedores.
 
 ## Historial
 

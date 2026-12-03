@@ -1,3329 +1,4526 @@
 [
-  {
-    "model": "gestion.usuario",
-    "pk": 1,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$NTFcraeAapdFGVxiYAairL$Wuf9Opb53Iez5WmH/s6JeOYAV/duji8oG+F5b+2Azw0=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "oficina",
-      "first_name": "Marta",
-      "last_name": "Oficina",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:58.192",
-      "rol": 2,
-      "groups": [
-        [
-          "Oficina"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 2,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$k7BPuUN3eVxFUUd2C5SNv4$R0yqdyIeVFEp86pTn0lORhy6O/tki4AVt2XKATr+fQo=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "joan",
-      "first_name": "Joan",
-      "last_name": "Ferrer",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:58.355",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 3,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$E6LYbjfFag7d3IcWDSC7R6$2d7KIk15Pylvrtu/PyoFECmEX8Ss9unezJ1Cw8LatSk=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "miquel",
-      "first_name": "Miquel",
-      "last_name": "Riera",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:58.524",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 4,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$RavtQEa7TeNSWPWKMqcV9F$1AAuvgTi/irxK2y+Wr504FI1Z4bs9mbkYRpwdBh0DQ8=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "aina",
-      "first_name": "Aina",
-      "last_name": "Pons",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:58.685",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 5,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$me3AvYkWyzmfuorF7V8haP$3tiXmZM1dyh2xY3Dmt1XJ81bYgCX1/WfWXdNQ9Wvgyw=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "tomeu",
-      "first_name": "Tomeu",
-      "last_name": "Vidal",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:58.844",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 6,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$LR3XPTqSu3bGkNQDApbDj0$uTGfCmNIo66zA06RbHZ1nXm6Cu46miLlPoqjd0iipXE=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "xisco",
-      "first_name": "Xisco",
-      "last_name": "Mas",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:59.007",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.usuario",
-    "pk": 7,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$u7o3Wjo5HTZwVRMQn2biAN$8B+cYJe27PCWmDISCQ2xvHaPa+9UHdqvF3kwF/K0KwA=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "laura",
-      "first_name": "Laura",
-      "last_name": "Serra",
-      "email": "",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-11-16T10:42:59.166",
-      "rol": 1,
-      "groups": [
-        [
-          "Operarios"
-        ]
-      ],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 1,
-    "fields": {
-      "usuario": [
-        "joan"
-      ]
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 2,
-    "fields": {
-      "usuario": [
-        "miquel"
-      ]
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 3,
-    "fields": {
-      "usuario": [
-        "aina"
-      ]
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 4,
-    "fields": {
-      "usuario": [
-        "tomeu"
-      ]
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 5,
-    "fields": {
-      "usuario": [
-        "xisco"
-      ]
-    }
-  },
-  {
-    "model": "gestion.operario",
-    "pk": 6,
-    "fields": {
-      "usuario": [
-        "laura"
-      ]
-    }
-  },
-  {
-    "model": "gestion.oficina",
-    "pk": 1,
-    "fields": {
-      "usuario": [
-        "oficina"
-      ]
-    }
-  },
-  {
+{
     "model": "gestion.categoria",
     "pk": "CAL",
     "fields": {
-      "nombre": "Calefacción y ACS",
-      "orden": 20
+        "nombre": "Calefacción y ACS",
+        "orden": 20
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "CLI",
     "fields": {
-      "nombre": "Climatización y ventilación",
-      "orden": 30
+        "nombre": "Climatización y ventilación",
+        "orden": 30
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "DOM",
     "fields": {
-      "nombre": "Domótica y control",
-      "orden": 60
+        "nombre": "Domótica y control",
+        "orden": 60
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "ELE",
     "fields": {
-      "nombre": "Electricidad",
-      "orden": 40
+        "nombre": "Electricidad",
+        "orden": 40
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "FON",
     "fields": {
-      "nombre": "Fontanería y saneamiento",
-      "orden": 10
+        "nombre": "Fontanería y saneamiento",
+        "orden": 10
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "MOB",
     "fields": {
-      "nombre": "Mano de obra y servicios",
-      "orden": 80
+        "nombre": "Mano de obra y servicios",
+        "orden": 80
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "OTR",
     "fields": {
-      "nombre": "Otros",
-      "orden": 90
+        "nombre": "Otros",
+        "orden": 90
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "PIS",
     "fields": {
-      "nombre": "Piscina y tratamiento de agua",
-      "orden": 70
+        "nombre": "Piscina y tratamiento de agua",
+        "orden": 70
     }
-  },
-  {
+},
+{
     "model": "gestion.categoria",
     "pk": "SOL",
     "fields": {
-      "nombre": "Solar fotovoltaica",
-      "orden": 50
+        "nombre": "Solar fotovoltaica",
+        "orden": 50
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 1,
     "fields": {
-      "nombre": "Horas",
-      "categoria": "MOB"
+        "nombre": "Horas",
+        "categoria": "MOB"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 2,
     "fields": {
-      "nombre": "Tuberías",
-      "categoria": "FON"
+        "nombre": "Tuberías",
+        "categoria": "FON"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 3,
     "fields": {
-      "nombre": "Válvulas",
-      "categoria": "FON"
+        "nombre": "Válvulas",
+        "categoria": "FON"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 4,
     "fields": {
-      "nombre": "Accesorios",
-      "categoria": "FON"
+        "nombre": "Accesorios",
+        "categoria": "FON"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 5,
     "fields": {
-      "nombre": "Sanitarios y grifería",
-      "categoria": "FON"
+        "nombre": "Sanitarios y grifería",
+        "categoria": "FON"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 6,
     "fields": {
-      "nombre": "Calderas y termos",
-      "categoria": "CAL"
+        "nombre": "Calderas y termos",
+        "categoria": "CAL"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 7,
     "fields": {
-      "nombre": "Vasos de expansión",
-      "categoria": "CAL"
+        "nombre": "Vasos de expansión",
+        "categoria": "CAL"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 8,
     "fields": {
-      "nombre": "Radiadores",
-      "categoria": "CAL"
+        "nombre": "Radiadores",
+        "categoria": "CAL"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 9,
     "fields": {
-      "nombre": "Aire acondicionado",
-      "categoria": "CLI"
+        "nombre": "Aire acondicionado",
+        "categoria": "CLI"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 10,
     "fields": {
-      "nombre": "Soportes",
-      "categoria": "CLI"
+        "nombre": "Soportes",
+        "categoria": "CLI"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 11,
     "fields": {
-      "nombre": "Tuberías frigoríficas",
-      "categoria": "CLI"
+        "nombre": "Tuberías frigoríficas",
+        "categoria": "CLI"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 12,
     "fields": {
-      "nombre": "Cables",
-      "categoria": "ELE"
+        "nombre": "Cables",
+        "categoria": "ELE"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 13,
     "fields": {
-      "nombre": "Protecciones",
-      "categoria": "ELE"
+        "nombre": "Protecciones",
+        "categoria": "ELE"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 14,
     "fields": {
-      "nombre": "Mecanismos",
-      "categoria": "ELE"
+        "nombre": "Mecanismos",
+        "categoria": "ELE"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 15,
     "fields": {
-      "nombre": "Paneles",
-      "categoria": "SOL"
+        "nombre": "Paneles",
+        "categoria": "SOL"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 16,
     "fields": {
-      "nombre": "Inversores y baterías",
-      "categoria": "SOL"
+        "nombre": "Inversores y baterías",
+        "categoria": "SOL"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 17,
     "fields": {
-      "nombre": "Termostatos",
-      "categoria": "DOM"
+        "nombre": "Termostatos",
+        "categoria": "DOM"
     }
-  },
-  {
+},
+{
     "model": "gestion.tipo",
     "pk": 18,
     "fields": {
-      "nombre": "Tratamiento de agua",
-      "categoria": "PIS"
+        "nombre": "Tratamiento de agua",
+        "categoria": "PIS"
     }
-  },
-  {
-    "model": "gestion.proyecto",
+},
+{
+    "model": "gestion.material",
     "pk": 1,
     "fields": {
-      "nombre": "OBR26001 · Fotovoltaica aislada finca · Camí Vell 37, Pollença",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-23",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-11-16"
+        "nombre": "Hora Peón",
+        "categoria": "MOB",
+        "tipo": 1,
+        "unidad": "H",
+        "precio": "22.00",
+        "proveedor": "",
+        "clase": ""
     }
-  },
-  {
-    "model": "gestion.proyecto",
+},
+{
+    "model": "gestion.material",
     "pk": 2,
     "fields": {
-      "nombre": "OBR26002 · Fotovoltaica aislada finca · C/ Major 22, Esporles",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-17",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-11-16"
+        "nombre": "Hora Subcontrata",
+        "categoria": "MOB",
+        "tipo": 1,
+        "unidad": "H",
+        "precio": "28.00",
+        "proveedor": "",
+        "clase": ""
     }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 3,
-    "fields": {
-      "nombre": "OBR26003 · Aerotermia y suelo radiante · C/ Joan Miró 2, Llucmajor",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-31",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 4,
-    "fields": {
-      "nombre": "OBR26004 · Fotovoltaica aislada finca · C/ del Sol 14, Sóller",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-11-08",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-13"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 5,
-    "fields": {
-      "nombre": "OBR26005 · Climatización chalet · Camí Vell 9, Llucmajor",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-07-26",
-      "fecha_fin": "2026-08-22",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 6,
-    "fields": {
-      "nombre": "OBR26006 · Aerotermia y suelo radiante · C/ Major 12, Alcúdia",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-09-13",
-      "fecha_fin": "2026-09-21",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 7,
-    "fields": {
-      "nombre": "OBR26007 · Fotovoltaica aislada finca · C/ de la Mar 16, Campos",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-09-28",
-      "fecha_fin": "2026-10-25",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 8,
-    "fields": {
-      "nombre": "OBR26008 · Reforma integral vivienda · C/ Sant Miquel 41, Campos",
-      "tipo": "OBR",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-06-17",
-      "fecha_fin": "2026-07-23",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 9,
-    "fields": {
-      "nombre": "INT26009 · Cambio termo eléctrico · C/ Ramon Llull 2, Alcúdia",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-09-29",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-12"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 10,
-    "fields": {
-      "nombre": "INT26010 · Split pierde agua · Camí Vell 31, Campos",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-08",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-11-26"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 11,
-    "fields": {
-      "nombre": "INT26011 · Avería caldera · C/ Major 22, Sóller",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-11-14",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-17"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 12,
-    "fields": {
-      "nombre": "INT26012 · Fuga en baño · Camí Vell 8, Alcúdia",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-29",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-07"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 13,
-    "fields": {
-      "nombre": "INT26013 · Radiador frío · C/ Major 76, Inca",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-09-09",
-      "fecha_fin": "2026-10-19",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 14,
-    "fields": {
-      "nombre": "INT26014 · Fuga en baño · C/ del Sol 13, Inca",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-01",
-      "fecha_fin": "2026-10-03",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 15,
-    "fields": {
-      "nombre": "INT26015 · Cambio termo eléctrico · C/ Ramon Llull 59, Manacor",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-07-01",
-      "fecha_fin": "2026-07-23",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 16,
-    "fields": {
-      "nombre": "INT26016 · Cambio termo eléctrico · C/ Joan Miró 46, Inca",
-      "tipo": "INT",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-05",
-      "fecha_fin": "2026-11-04",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 17,
-    "fields": {
-      "nombre": "MAN26017 · Revisión caldera · Camí Vell 1, Sóller",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-19",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-04"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 18,
-    "fields": {
-      "nombre": "MAN26018 · Limpieza filtros climatización · C/ Ramon Llull 39, Artà",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-31",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-10"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 19,
-    "fields": {
-      "nombre": "MAN26019 · Mantenimiento anual aerotermia · C/ Joan Miró 43, Manacor",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-09",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 20,
-    "fields": {
-      "nombre": "MAN26020 · Mantenimiento anual aerotermia · C/ Sant Miquel 70, Manacor",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-11-05",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": "2026-12-11"
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 21,
-    "fields": {
-      "nombre": "MAN26021 · Revisión caldera · C/ Ramon Llull 35, Manacor",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-19",
-      "fecha_fin": "2026-11-15",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 22,
-    "fields": {
-      "nombre": "MAN26022 · Revisión piscina · C/ Sant Miquel 68, Alcúdia",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-06-18",
-      "fecha_fin": "2026-06-20",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 23,
-    "fields": {
-      "nombre": "MAN26023 · Mantenimiento fotovoltaica · Camí Vell 59, Palma",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-09-10",
-      "fecha_fin": "2026-10-12",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 24,
-    "fields": {
-      "nombre": "MAN26024 · Limpieza filtros climatización · C/ Sant Miquel 3, Artà",
-      "tipo": "MAN",
-      "descripcion": "Datos de prueba inventados.",
-      "fecha_inicio": "2026-10-22",
-      "fecha_fin": "2026-11-08",
-      "estado": "TER",
-      "tipo_destino": "",
-      "creado_por": [
-        "oficina"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 25,
-    "fields": {
-      "nombre": "Fuga en garaje · C/ de la Mar 12, Palma",
-      "tipo": "URG",
-      "descripcion": "Urgencia de prueba.",
-      "fecha_inicio": "2026-11-14",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "INT",
-      "creado_por": [
-        "tomeu"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 26,
-    "fields": {
-      "nombre": "Sin agua caliente · Camí Vell 3, Sóller",
-      "tipo": "URG",
-      "descripcion": "Urgencia de prueba.",
-      "fecha_inicio": "2026-11-13",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "INT",
-      "creado_por": [
-        "xisco"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
-    "model": "gestion.proyecto",
-    "pk": 27,
-    "fields": {
-      "nombre": "Cuadro eléctrico saltando · C/ Major 40, Inca",
-      "tipo": "URG",
-      "descripcion": "Urgencia de prueba.",
-      "fecha_inicio": "2026-11-14",
-      "fecha_fin": null,
-      "estado": "PRO",
-      "tipo_destino": "OBR",
-      "creado_por": [
-        "xisco"
-      ],
-      "fecha_entrega": null
-    }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 3,
     "fields": {
-      "nombre": "Tubería multicapa 16 mm",
-      "categoria": "FON",
-      "tipo": 2,
-      "unidad": "M",
-      "precio": "2.10"
+        "nombre": "Tubería multicapa 16 mm",
+        "categoria": "FON",
+        "tipo": 2,
+        "unidad": "M",
+        "precio": "2.10",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 4,
     "fields": {
-      "nombre": "Tubería multicapa 20 mm",
-      "categoria": "FON",
-      "tipo": 2,
-      "unidad": "M",
-      "precio": "2.90"
+        "nombre": "Tubería multicapa 20 mm",
+        "categoria": "FON",
+        "tipo": 2,
+        "unidad": "M",
+        "precio": "2.90",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 5,
     "fields": {
-      "nombre": "Tubería PPR 25 mm",
-      "categoria": "FON",
-      "tipo": 2,
-      "unidad": "M",
-      "precio": "3.40"
+        "nombre": "Tubería PPR 25 mm",
+        "categoria": "FON",
+        "tipo": 2,
+        "unidad": "M",
+        "precio": "3.40",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 6,
     "fields": {
-      "nombre": "Tubería PVC evacuación 40 mm",
-      "categoria": "FON",
-      "tipo": 2,
-      "unidad": "M",
-      "precio": "2.60"
+        "nombre": "Tubería PVC evacuación 40 mm",
+        "categoria": "FON",
+        "tipo": 2,
+        "unidad": "M",
+        "precio": "2.60",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 7,
     "fields": {
-      "nombre": "Válvula de esfera 1/2\"",
-      "categoria": "FON",
-      "tipo": 3,
-      "unidad": "UD",
-      "precio": "7.50"
+        "nombre": "Válvula de esfera 1/2\"",
+        "categoria": "FON",
+        "tipo": 3,
+        "unidad": "UD",
+        "precio": "7.50",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 8,
     "fields": {
-      "nombre": "Válvula de esfera 3/4\"",
-      "categoria": "FON",
-      "tipo": 3,
-      "unidad": "UD",
-      "precio": "9.80"
+        "nombre": "Válvula de esfera 3/4\"",
+        "categoria": "FON",
+        "tipo": 3,
+        "unidad": "UD",
+        "precio": "9.80",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 9,
     "fields": {
-      "nombre": "Válvula de retención 1\"",
-      "categoria": "FON",
-      "tipo": 3,
-      "unidad": "UD",
-      "precio": "14.20"
+        "nombre": "Válvula de retención 1\"",
+        "categoria": "FON",
+        "tipo": 3,
+        "unidad": "UD",
+        "precio": "14.20",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 10,
     "fields": {
-      "nombre": "Codo latón 1/2\"",
-      "categoria": "FON",
-      "tipo": 4,
-      "unidad": "UD",
-      "precio": "2.40"
+        "nombre": "Codo latón 1/2\"",
+        "categoria": "FON",
+        "tipo": 4,
+        "unidad": "UD",
+        "precio": "2.40",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 11,
     "fields": {
-      "nombre": "Manguito PPR 25 mm",
-      "categoria": "FON",
-      "tipo": 4,
-      "unidad": "UD",
-      "precio": "0.90"
+        "nombre": "Manguito PPR 25 mm",
+        "categoria": "FON",
+        "tipo": 4,
+        "unidad": "UD",
+        "precio": "0.90",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 12,
     "fields": {
-      "nombre": "Te PPR 25 mm",
-      "categoria": "FON",
-      "tipo": 4,
-      "unidad": "UD",
-      "precio": "1.20"
+        "nombre": "Te PPR 25 mm",
+        "categoria": "FON",
+        "tipo": 4,
+        "unidad": "UD",
+        "precio": "1.20",
+        "proveedor": "Suministros Llevant",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 13,
     "fields": {
-      "nombre": "Grifo monomando lavabo",
-      "categoria": "FON",
-      "tipo": 5,
-      "unidad": "UD",
-      "precio": "64.00"
+        "nombre": "Grifo monomando lavabo",
+        "categoria": "FON",
+        "tipo": 5,
+        "unidad": "UD",
+        "precio": "64.00",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 14,
     "fields": {
-      "nombre": "Cisterna empotrada",
-      "categoria": "FON",
-      "tipo": 5,
-      "unidad": "UD",
-      "precio": "118.00"
+        "nombre": "Cisterna empotrada",
+        "categoria": "FON",
+        "tipo": 5,
+        "unidad": "UD",
+        "precio": "118.00",
+        "proveedor": "Suministros Llevant",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 15,
     "fields": {
-      "nombre": "Termo eléctrico 80 l",
-      "categoria": "CAL",
-      "tipo": 6,
-      "unidad": "UD",
-      "precio": "245.00"
+        "nombre": "Termo eléctrico 80 l",
+        "categoria": "CAL",
+        "tipo": 6,
+        "unidad": "UD",
+        "precio": "245.00",
+        "proveedor": "Termoclima Balear",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 16,
     "fields": {
-      "nombre": "Caldera de condensación 25 kW",
-      "categoria": "CAL",
-      "tipo": 6,
-      "unidad": "UD",
-      "precio": "1320.00"
+        "nombre": "Caldera de condensación 25 kW",
+        "categoria": "CAL",
+        "tipo": 6,
+        "unidad": "UD",
+        "precio": "1320.00",
+        "proveedor": "Termoclima Balear",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 17,
     "fields": {
-      "nombre": "Vaso de expansión 8 l",
-      "categoria": "CAL",
-      "tipo": 7,
-      "unidad": "UD",
-      "precio": "32.00"
+        "nombre": "Vaso de expansión 8 l",
+        "categoria": "CAL",
+        "tipo": 7,
+        "unidad": "UD",
+        "precio": "32.00",
+        "proveedor": "Termoclima Balear",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 18,
     "fields": {
-      "nombre": "Vaso de expansión 18 l",
-      "categoria": "CAL",
-      "tipo": 7,
-      "unidad": "UD",
-      "precio": "46.00"
+        "nombre": "Vaso de expansión 18 l",
+        "categoria": "CAL",
+        "tipo": 7,
+        "unidad": "UD",
+        "precio": "46.00",
+        "proveedor": "Termoclima Balear",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 19,
     "fields": {
-      "nombre": "Radiador de aluminio 600 mm (elemento)",
-      "categoria": "CAL",
-      "tipo": 8,
-      "unidad": "UD",
-      "precio": "11.50"
+        "nombre": "Radiador de aluminio 600 mm (elemento)",
+        "categoria": "CAL",
+        "tipo": 8,
+        "unidad": "UD",
+        "precio": "11.50",
+        "proveedor": "Termoclima Balear",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 20,
     "fields": {
-      "nombre": "Purgador automático 1/2\"",
-      "categoria": "CAL",
-      "tipo": 8,
-      "unidad": "UD",
-      "precio": "8.90"
+        "nombre": "Purgador automático 1/2\"",
+        "categoria": "CAL",
+        "tipo": 8,
+        "unidad": "UD",
+        "precio": "8.90",
+        "proveedor": "Termoclima Balear",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 21,
     "fields": {
-      "nombre": "Split pared 3,5 kW",
-      "categoria": "CLI",
-      "tipo": 9,
-      "unidad": "UD",
-      "precio": "690.00"
+        "nombre": "Split pared 3,5 kW",
+        "categoria": "CLI",
+        "tipo": 9,
+        "unidad": "UD",
+        "precio": "690.00",
+        "proveedor": "Climatec Illes",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 22,
     "fields": {
-      "nombre": "Bomba de calor aerotermia 8 kW",
-      "categoria": "CLI",
-      "tipo": 9,
-      "unidad": "UD",
-      "precio": "4100.00"
+        "nombre": "Bomba de calor aerotermia 8 kW",
+        "categoria": "CLI",
+        "tipo": 9,
+        "unidad": "UD",
+        "precio": "4100.00",
+        "proveedor": "Climatec Illes",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 23,
     "fields": {
-      "nombre": "Juego de ménsulas para unidad exterior",
-      "categoria": "CLI",
-      "tipo": 10,
-      "unidad": "UD",
-      "precio": "19.00"
+        "nombre": "Juego de ménsulas para unidad exterior",
+        "categoria": "CLI",
+        "tipo": 10,
+        "unidad": "UD",
+        "precio": "19.00",
+        "proveedor": "Climatec Illes",
+        "clase": "SOP"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 24,
     "fields": {
-      "nombre": "Silentblocks (juego de 4)",
-      "categoria": "CLI",
-      "tipo": 10,
-      "unidad": "UD",
-      "precio": "9.50"
+        "nombre": "Silentblocks (juego de 4)",
+        "categoria": "CLI",
+        "tipo": 10,
+        "unidad": "UD",
+        "precio": "9.50",
+        "proveedor": "Climatec Illes",
+        "clase": "SOP"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 25,
     "fields": {
-      "nombre": "Tubería frigorífica 1/4\"-3/8\"",
-      "categoria": "CLI",
-      "tipo": 11,
-      "unidad": "M",
-      "precio": "9.80"
+        "nombre": "Tubería frigorífica 1/4\"-3/8\"",
+        "categoria": "CLI",
+        "tipo": 11,
+        "unidad": "M",
+        "precio": "9.80",
+        "proveedor": "Climatec Illes",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 26,
     "fields": {
-      "nombre": "Tubo de desagüe condensados 20 mm",
-      "categoria": "CLI",
-      "tipo": 11,
-      "unidad": "M",
-      "precio": "1.10"
+        "nombre": "Tubo de desagüe condensados 20 mm",
+        "categoria": "CLI",
+        "tipo": 11,
+        "unidad": "M",
+        "precio": "1.10",
+        "proveedor": "Climatec Illes",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 27,
     "fields": {
-      "nombre": "Cable 3x1,5 mm² libre de halógenos",
-      "categoria": "ELE",
-      "tipo": 12,
-      "unidad": "M",
-      "precio": "0.95"
+        "nombre": "Cable 3x1,5 mm² libre de halógenos",
+        "categoria": "ELE",
+        "tipo": 12,
+        "unidad": "M",
+        "precio": "0.95",
+        "proveedor": "Electro Ponent",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 28,
     "fields": {
-      "nombre": "Cable 3x2,5 mm² libre de halógenos",
-      "categoria": "ELE",
-      "tipo": 12,
-      "unidad": "M",
-      "precio": "1.45"
+        "nombre": "Cable 3x2,5 mm² libre de halógenos",
+        "categoria": "ELE",
+        "tipo": 12,
+        "unidad": "M",
+        "precio": "1.45",
+        "proveedor": "Electro Ponent",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 29,
     "fields": {
-      "nombre": "Cable 5x6 mm²",
-      "categoria": "ELE",
-      "tipo": 12,
-      "unidad": "M",
-      "precio": "5.30"
+        "nombre": "Cable 5x6 mm²",
+        "categoria": "ELE",
+        "tipo": 12,
+        "unidad": "M",
+        "precio": "5.30",
+        "proveedor": "Electro Ponent",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 30,
     "fields": {
-      "nombre": "Magnetotérmico 2P 16 A",
-      "categoria": "ELE",
-      "tipo": 13,
-      "unidad": "UD",
-      "precio": "12.40"
+        "nombre": "Magnetotérmico 2P 16 A",
+        "categoria": "ELE",
+        "tipo": 13,
+        "unidad": "UD",
+        "precio": "12.40",
+        "proveedor": "Electro Ponent",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 31,
     "fields": {
-      "nombre": "Diferencial 2P 40 A 30 mA",
-      "categoria": "ELE",
-      "tipo": 13,
-      "unidad": "UD",
-      "precio": "38.00"
+        "nombre": "Diferencial 2P 40 A 30 mA",
+        "categoria": "ELE",
+        "tipo": 13,
+        "unidad": "UD",
+        "precio": "38.00",
+        "proveedor": "Electro Ponent",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 32,
     "fields": {
-      "nombre": "Enchufe estanco IP55",
-      "categoria": "ELE",
-      "tipo": 14,
-      "unidad": "UD",
-      "precio": "11.80"
+        "nombre": "Enchufe estanco IP55",
+        "categoria": "ELE",
+        "tipo": 14,
+        "unidad": "UD",
+        "precio": "11.80",
+        "proveedor": "Electro Ponent",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 33,
     "fields": {
-      "nombre": "Interruptor conmutado",
-      "categoria": "ELE",
-      "tipo": 14,
-      "unidad": "UD",
-      "precio": "6.20"
+        "nombre": "Interruptor conmutado",
+        "categoria": "ELE",
+        "tipo": 14,
+        "unidad": "UD",
+        "precio": "6.20",
+        "proveedor": "Electro Ponent",
+        "clase": "ACC"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 34,
     "fields": {
-      "nombre": "Panel fotovoltaico 450 Wp",
-      "categoria": "SOL",
-      "tipo": 15,
-      "unidad": "UD",
-      "precio": "145.00"
+        "nombre": "Panel fotovoltaico 450 Wp",
+        "categoria": "SOL",
+        "tipo": 15,
+        "unidad": "UD",
+        "precio": "145.00",
+        "proveedor": "SolarMed Mallorca",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 35,
     "fields": {
-      "nombre": "Estructura coplanar para 4 paneles",
-      "categoria": "SOL",
-      "tipo": 15,
-      "unidad": "UD",
-      "precio": "210.00"
+        "nombre": "Estructura coplanar para 4 paneles",
+        "categoria": "SOL",
+        "tipo": 15,
+        "unidad": "UD",
+        "precio": "210.00",
+        "proveedor": "SolarMed Mallorca",
+        "clase": "SOP"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 36,
     "fields": {
-      "nombre": "Inversor híbrido 5 kW",
-      "categoria": "SOL",
-      "tipo": 16,
-      "unidad": "UD",
-      "precio": "1250.00"
+        "nombre": "Inversor híbrido 5 kW",
+        "categoria": "SOL",
+        "tipo": 16,
+        "unidad": "UD",
+        "precio": "1250.00",
+        "proveedor": "SolarMed Mallorca",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 37,
     "fields": {
-      "nombre": "Batería de litio 5 kWh",
-      "categoria": "SOL",
-      "tipo": 16,
-      "unidad": "UD",
-      "precio": "1890.00"
+        "nombre": "Batería de litio 5 kWh",
+        "categoria": "SOL",
+        "tipo": 16,
+        "unidad": "UD",
+        "precio": "1890.00",
+        "proveedor": "SolarMed Mallorca",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 38,
     "fields": {
-      "nombre": "Termostato digital wifi",
-      "categoria": "DOM",
-      "tipo": 17,
-      "unidad": "UD",
-      "precio": "89.00"
+        "nombre": "Termostato digital wifi",
+        "categoria": "DOM",
+        "tipo": 17,
+        "unidad": "UD",
+        "precio": "89.00",
+        "proveedor": "Electro Ponent",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 39,
     "fields": {
-      "nombre": "Clorador salino 20 g/h",
-      "categoria": "PIS",
-      "tipo": 18,
-      "unidad": "UD",
-      "precio": "640.00"
+        "nombre": "Clorador salino 20 g/h",
+        "categoria": "PIS",
+        "tipo": 18,
+        "unidad": "UD",
+        "precio": "640.00",
+        "proveedor": "Aquapool Sud",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 40,
     "fields": {
-      "nombre": "Sal para piscina 25 kg",
-      "categoria": "PIS",
-      "tipo": 18,
-      "unidad": "UD",
-      "precio": "7.20"
+        "nombre": "Sal para piscina 25 kg",
+        "categoria": "PIS",
+        "tipo": 18,
+        "unidad": "UD",
+        "precio": "7.20",
+        "proveedor": "Aquapool Sud",
+        "clase": "PRI"
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 41,
     "fields": {
-      "nombre": "Hora Oficial",
-      "categoria": "MOB",
-      "tipo": 1,
-      "unidad": "H",
-      "precio": "30.00"
+        "nombre": "Hora Oficial",
+        "categoria": "MOB",
+        "tipo": 1,
+        "unidad": "H",
+        "precio": "30.00",
+        "proveedor": "",
+        "clase": ""
     }
-  },
-  {
+},
+{
     "model": "gestion.material",
     "pk": 42,
     "fields": {
-      "nombre": "Hora Pareja",
-      "categoria": "MOB",
-      "tipo": 1,
-      "unidad": "H",
-      "precio": "50.00"
+        "nombre": "Hora Pareja",
+        "categoria": "MOB",
+        "tipo": 1,
+        "unidad": "H",
+        "precio": "50.00",
+        "proveedor": "",
+        "clase": ""
     }
-  },
-  {
+},
+{
+    "model": "gestion.usuario",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$NTFcraeAapdFGVxiYAairL$Wuf9Opb53Iez5WmH/s6JeOYAV/duji8oG+F5b+2Azw0=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "oficina",
+        "first_name": "Marta",
+        "last_name": "Oficina",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:58.192",
+        "rol": 2,
+        "groups": [
+            [
+                "Oficina"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$k7BPuUN3eVxFUUd2C5SNv4$R0yqdyIeVFEp86pTn0lORhy6O/tki4AVt2XKATr+fQo=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "joan",
+        "first_name": "Joan",
+        "last_name": "Ferrer",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:58.355",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$E6LYbjfFag7d3IcWDSC7R6$2d7KIk15Pylvrtu/PyoFECmEX8Ss9unezJ1Cw8LatSk=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "miquel",
+        "first_name": "Miquel",
+        "last_name": "Riera",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:58.524",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 4,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$RavtQEa7TeNSWPWKMqcV9F$1AAuvgTi/irxK2y+Wr504FI1Z4bs9mbkYRpwdBh0DQ8=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "aina",
+        "first_name": "Aina",
+        "last_name": "Pons",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:58.685",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 5,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$me3AvYkWyzmfuorF7V8haP$3tiXmZM1dyh2xY3Dmt1XJ81bYgCX1/WfWXdNQ9Wvgyw=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "tomeu",
+        "first_name": "Tomeu",
+        "last_name": "Vidal",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:58.844",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 6,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$LR3XPTqSu3bGkNQDApbDj0$uTGfCmNIo66zA06RbHZ1nXm6Cu46miLlPoqjd0iipXE=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "xisco",
+        "first_name": "Xisco",
+        "last_name": "Mas",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:59.007",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.usuario",
+    "pk": 7,
+    "fields": {
+        "password": "pbkdf2_sha256$870000$u7o3Wjo5HTZwVRMQn2biAN$8B+cYJe27PCWmDISCQ2xvHaPa+9UHdqvF3kwF/K0KwA=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "laura",
+        "first_name": "Laura",
+        "last_name": "Serra",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-16T10:42:59.166",
+        "rol": 1,
+        "groups": [
+            [
+                "Operarios"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 1,
+    "fields": {
+        "usuario": [
+            "joan"
+        ]
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 2,
+    "fields": {
+        "usuario": [
+            "miquel"
+        ]
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 3,
+    "fields": {
+        "usuario": [
+            "aina"
+        ]
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 4,
+    "fields": {
+        "usuario": [
+            "tomeu"
+        ]
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 5,
+    "fields": {
+        "usuario": [
+            "xisco"
+        ]
+    }
+},
+{
+    "model": "gestion.operario",
+    "pk": 6,
+    "fields": {
+        "usuario": [
+            "laura"
+        ]
+    }
+},
+{
+    "model": "gestion.oficina",
+    "pk": 1,
+    "fields": {
+        "usuario": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 1,
+    "fields": {
+        "nombre": "OBR26001 · Fotovoltaica aislada finca · Camí Vell 37, Pollença",
+        "cliente": "Marta Pons",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-23",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 2,
+    "fields": {
+        "nombre": "OBR26002 · Fotovoltaica aislada finca · C/ Major 22, Esporles",
+        "cliente": "Escola Sant Miquel",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-17",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 3,
+    "fields": {
+        "nombre": "OBR26003 · Aerotermia y suelo radiante · C/ Joan Miró 2, Llucmajor",
+        "cliente": "Laura Mas",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-31",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 4,
+    "fields": {
+        "nombre": "OBR26004 · Fotovoltaica aislada finca · C/ del Sol 14, Sóller",
+        "cliente": "Comunidad de propietarios Es Pinaret",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-11-08",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 5,
+    "fields": {
+        "nombre": "OBR26005 · Climatización chalet · Camí Vell 9, Llucmajor",
+        "cliente": "Marta Pons",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-07-26",
+        "fecha_fin": "2026-08-22",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 6,
+    "fields": {
+        "nombre": "OBR26006 · Aerotermia y suelo radiante · C/ Major 12, Alcúdia",
+        "cliente": "Restaurante Sa Plaça",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-09-13",
+        "fecha_fin": "2026-09-21",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 7,
+    "fields": {
+        "nombre": "OBR26007 · Fotovoltaica aislada finca · C/ de la Mar 16, Campos",
+        "cliente": "Bartomeu Riera",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-09-28",
+        "fecha_fin": "2026-10-25",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 8,
+    "fields": {
+        "nombre": "OBR26008 · Reforma integral vivienda · C/ Sant Miquel 41, Campos",
+        "cliente": "Finca Son Ferrer",
+        "tipo": "OBR",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-06-17",
+        "fecha_fin": "2026-07-23",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 9,
+    "fields": {
+        "nombre": "INT26009 · Cambio termo eléctrico · C/ Ramon Llull 2, Alcúdia",
+        "cliente": "Joan Vidal",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-09-29",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 10,
+    "fields": {
+        "nombre": "INT26010 · Split pierde agua · Camí Vell 31, Campos",
+        "cliente": "Marta Pons",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-08",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 11,
+    "fields": {
+        "nombre": "INT26011 · Avería caldera · C/ Major 22, Sóller",
+        "cliente": "Marta Pons",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-11-14",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 12,
+    "fields": {
+        "nombre": "INT26012 · Fuga en baño · Camí Vell 8, Alcúdia",
+        "cliente": "Restaurante Sa Plaça",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-29",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 13,
+    "fields": {
+        "nombre": "INT26013 · Radiador frío · C/ Major 76, Inca",
+        "cliente": "Bartomeu Riera",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-09-09",
+        "fecha_fin": "2026-10-19",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 14,
+    "fields": {
+        "nombre": "INT26014 · Fuga en baño · C/ del Sol 13, Inca",
+        "cliente": "Joan Vidal",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-01",
+        "fecha_fin": "2026-10-03",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 15,
+    "fields": {
+        "nombre": "INT26015 · Cambio termo eléctrico · C/ Ramon Llull 59, Manacor",
+        "cliente": "Finca Son Ferrer",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-07-01",
+        "fecha_fin": "2026-07-23",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 16,
+    "fields": {
+        "nombre": "INT26016 · Cambio termo eléctrico · C/ Joan Miró 46, Inca",
+        "cliente": "Agroturismo Can Toni",
+        "tipo": "INT",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-05",
+        "fecha_fin": "2026-11-04",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 17,
+    "fields": {
+        "nombre": "MAN26017 · Revisión caldera · Camí Vell 1, Sóller",
+        "cliente": "Finca Son Ferrer",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-19",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 18,
+    "fields": {
+        "nombre": "MAN26018 · Limpieza filtros climatización · C/ Ramon Llull 39, Artà",
+        "cliente": "Bartomeu Riera",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-31",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 19,
+    "fields": {
+        "nombre": "MAN26019 · Mantenimiento anual aerotermia · C/ Joan Miró 43, Manacor",
+        "cliente": "Marta Pons",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-09",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 20,
+    "fields": {
+        "nombre": "MAN26020 · Mantenimiento anual aerotermia · C/ Sant Miquel 70, Manacor",
+        "cliente": "Joan Vidal",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-11-05",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 21,
+    "fields": {
+        "nombre": "MAN26021 · Revisión caldera · C/ Ramon Llull 35, Manacor",
+        "cliente": "Joan Vidal",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-19",
+        "fecha_fin": "2026-11-15",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 22,
+    "fields": {
+        "nombre": "MAN26022 · Revisión piscina · C/ Sant Miquel 68, Alcúdia",
+        "cliente": "Escola Sant Miquel",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-06-18",
+        "fecha_fin": "2026-06-20",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 23,
+    "fields": {
+        "nombre": "MAN26023 · Mantenimiento fotovoltaica · Camí Vell 59, Palma",
+        "cliente": "Marta Pons",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-09-10",
+        "fecha_fin": "2026-10-12",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 24,
+    "fields": {
+        "nombre": "MAN26024 · Limpieza filtros climatización · C/ Sant Miquel 3, Artà",
+        "cliente": "Finca Son Ferrer",
+        "tipo": "MAN",
+        "descripcion": "Datos de prueba inventados.",
+        "fecha_inicio": "2026-10-22",
+        "fecha_fin": "2026-11-08",
+        "estado": "TER",
+        "tipo_destino": "",
+        "creado_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 25,
+    "fields": {
+        "nombre": "Fuga en garaje · C/ de la Mar 12, Palma",
+        "cliente": "Agroturismo Can Toni",
+        "tipo": "URG",
+        "descripcion": "Urgencia de prueba.",
+        "fecha_inicio": "2026-11-14",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "INT",
+        "creado_por": [
+            "tomeu"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 26,
+    "fields": {
+        "nombre": "Sin agua caliente · Camí Vell 3, Sóller",
+        "cliente": "Hotel Son Vida",
+        "tipo": "URG",
+        "descripcion": "Urgencia de prueba.",
+        "fecha_inicio": "2026-11-13",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "INT",
+        "creado_por": [
+            "xisco"
+        ]
+    }
+},
+{
+    "model": "gestion.proyecto",
+    "pk": 27,
+    "fields": {
+        "nombre": "Cuadro eléctrico saltando · C/ Major 40, Inca",
+        "cliente": "Joan Vidal",
+        "tipo": "URG",
+        "descripcion": "Urgencia de prueba.",
+        "fecha_inicio": "2026-11-14",
+        "fecha_fin": null,
+        "estado": "PRO",
+        "tipo_destino": "OBR",
+        "creado_por": [
+            "xisco"
+        ]
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 1,
     "fields": {
-      "proyecto": 1,
-      "material": 29,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "11.00",
-      "precio_unitario": "5.30",
-      "fecha": "2026-10-23"
+        "proyecto": 1,
+        "material": 29,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "11.00",
+        "precio_unitario": "5.30",
+        "fecha": "2026-10-23"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 2,
     "fields": {
-      "proyecto": 1,
-      "material": 5,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "6.50",
-      "precio_unitario": "3.40",
-      "fecha": "2026-11-13"
+        "proyecto": 1,
+        "material": 5,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "6.50",
+        "precio_unitario": "3.40",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 3,
     "fields": {
-      "proyecto": 1,
-      "material": 3,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "27.00",
-      "precio_unitario": "2.10",
-      "fecha": "2026-10-23"
+        "proyecto": 1,
+        "material": 3,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "27.00",
+        "precio_unitario": "2.10",
+        "fecha": "2026-10-23"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 4,
     "fields": {
-      "proyecto": 1,
-      "material": 31,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "38.00",
-      "fecha": "2026-10-23"
+        "proyecto": 1,
+        "material": 31,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "38.00",
+        "fecha": "2026-10-23"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 5,
     "fields": {
-      "proyecto": 1,
-      "material": 16,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-11-06"
+        "proyecto": 1,
+        "material": 16,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-11-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 6,
     "fields": {
-      "proyecto": 1,
-      "material": 33,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "6.20",
-      "fecha": "2026-10-30"
+        "proyecto": 1,
+        "material": 33,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "6.20",
+        "fecha": "2026-10-30"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 7,
     "fields": {
-      "proyecto": 1,
-      "material": 31,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "38.00",
-      "fecha": "2026-11-05"
+        "proyecto": 1,
+        "material": 31,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "38.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 8,
     "fields": {
-      "proyecto": 1,
-      "material": 34,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "145.00",
-      "fecha": "2026-11-05"
+        "proyecto": 1,
+        "material": 34,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "145.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 9,
     "fields": {
-      "proyecto": 1,
-      "material": 41,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-10"
+        "proyecto": 1,
+        "material": 41,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-10"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 10,
+    "fields": {
+        "proyecto": 1,
+        "material": 1,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-25"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 11,
+    "fields": {
+        "proyecto": 1,
+        "material": 2,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-07"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 12,
     "fields": {
-      "proyecto": 2,
-      "material": 34,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "145.00",
-      "fecha": "2026-11-06"
+        "proyecto": 2,
+        "material": 34,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "145.00",
+        "fecha": "2026-11-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 13,
     "fields": {
-      "proyecto": 2,
-      "material": 29,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "14.50",
-      "precio_unitario": "5.30",
-      "fecha": "2026-11-15"
+        "proyecto": 2,
+        "material": 29,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "14.50",
+        "precio_unitario": "5.30",
+        "fecha": "2026-11-15"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 14,
     "fields": {
-      "proyecto": 2,
-      "material": 17,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "32.00",
-      "fecha": "2026-11-03"
+        "proyecto": 2,
+        "material": 17,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "32.00",
+        "fecha": "2026-11-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 15,
     "fields": {
-      "proyecto": 2,
-      "material": 41,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-05"
+        "proyecto": 2,
+        "material": 41,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 16,
     "fields": {
-      "proyecto": 2,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-24"
+        "proyecto": 2,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-24"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 17,
+    "fields": {
+        "proyecto": 2,
+        "material": 1,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-03"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 18,
+    "fields": {
+        "proyecto": 2,
+        "material": 1,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-06"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 19,
     "fields": {
-      "proyecto": 2,
-      "material": 42,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 2,
+        "material": 42,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 20,
     "fields": {
-      "proyecto": 3,
-      "material": 24,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "9.50",
-      "fecha": "2026-11-08"
+        "proyecto": 3,
+        "material": 24,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "9.50",
+        "fecha": "2026-11-08"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 21,
     "fields": {
-      "proyecto": 3,
-      "material": 17,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "32.00",
-      "fecha": "2026-11-12"
+        "proyecto": 3,
+        "material": 17,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "32.00",
+        "fecha": "2026-11-12"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 22,
     "fields": {
-      "proyecto": 3,
-      "material": 13,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "64.00",
-      "fecha": "2026-11-14"
+        "proyecto": 3,
+        "material": 13,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "64.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 23,
+    "fields": {
+        "proyecto": 3,
+        "material": 2,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-10-31"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 24,
     "fields": {
-      "proyecto": 3,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 3,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 25,
     "fields": {
-      "proyecto": 4,
-      "material": 23,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "19.00",
-      "fecha": "2026-11-14"
+        "proyecto": 4,
+        "material": 23,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "19.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 26,
     "fields": {
-      "proyecto": 4,
-      "material": 29,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "7.50",
-      "precio_unitario": "5.30",
-      "fecha": "2026-11-14"
+        "proyecto": 4,
+        "material": 29,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "7.50",
+        "precio_unitario": "5.30",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 27,
     "fields": {
-      "proyecto": 4,
-      "material": 34,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "145.00",
-      "fecha": "2026-11-10"
+        "proyecto": 4,
+        "material": 34,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "145.00",
+        "fecha": "2026-11-10"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 28,
     "fields": {
-      "proyecto": 4,
-      "material": 11,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "0.90",
-      "fecha": "2026-11-08"
+        "proyecto": 4,
+        "material": 11,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "0.90",
+        "fecha": "2026-11-08"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 29,
+    "fields": {
+        "proyecto": 4,
+        "material": 1,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-12"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 30,
+    "fields": {
+        "proyecto": 4,
+        "material": 2,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-15"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 31,
     "fields": {
-      "proyecto": 4,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-11"
+        "proyecto": 4,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-11"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 32,
+    "fields": {
+        "proyecto": 4,
+        "material": 1,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-16"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 33,
+    "fields": {
+        "proyecto": 4,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-13"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 34,
     "fields": {
-      "proyecto": 4,
-      "material": 41,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-08"
+        "proyecto": 4,
+        "material": 41,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-08"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 35,
     "fields": {
-      "proyecto": 5,
-      "material": 15,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "245.00",
-      "fecha": "2026-08-02"
+        "proyecto": 5,
+        "material": 15,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "245.00",
+        "fecha": "2026-08-02"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 36,
     "fields": {
-      "proyecto": 5,
-      "material": 28,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "10.50",
-      "precio_unitario": "1.45",
-      "fecha": "2026-07-27"
+        "proyecto": 5,
+        "material": 28,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "10.50",
+        "precio_unitario": "1.45",
+        "fecha": "2026-07-27"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 37,
     "fields": {
-      "proyecto": 5,
-      "material": 16,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-08-07"
+        "proyecto": 5,
+        "material": 16,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-08-07"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 38,
+    "fields": {
+        "proyecto": 5,
+        "material": 2,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-08-16"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 39,
+    "fields": {
+        "proyecto": 5,
+        "material": 1,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-08-11"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 40,
     "fields": {
-      "proyecto": 5,
-      "material": 42,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-08-10"
+        "proyecto": 5,
+        "material": 42,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-08-10"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 41,
     "fields": {
-      "proyecto": 6,
-      "material": 26,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "25.00",
-      "precio_unitario": "1.10",
-      "fecha": "2026-09-14"
+        "proyecto": 6,
+        "material": 26,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "25.00",
+        "precio_unitario": "1.10",
+        "fecha": "2026-09-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 42,
     "fields": {
-      "proyecto": 6,
-      "material": 6,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "20.00",
-      "precio_unitario": "2.60",
-      "fecha": "2026-09-16"
+        "proyecto": 6,
+        "material": 6,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "20.00",
+        "precio_unitario": "2.60",
+        "fecha": "2026-09-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 43,
     "fields": {
-      "proyecto": 6,
-      "material": 20,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "8.90",
-      "fecha": "2026-09-15"
+        "proyecto": 6,
+        "material": 20,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "8.90",
+        "fecha": "2026-09-15"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 44,
+    "fields": {
+        "proyecto": 6,
+        "material": 2,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-09-13"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 45,
     "fields": {
-      "proyecto": 6,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-09-16"
+        "proyecto": 6,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-09-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 46,
     "fields": {
-      "proyecto": 7,
-      "material": 11,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "0.90",
-      "fecha": "2026-09-28"
+        "proyecto": 7,
+        "material": 11,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "0.90",
+        "fecha": "2026-09-28"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 47,
     "fields": {
-      "proyecto": 7,
-      "material": 20,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "8.90",
-      "fecha": "2026-10-04"
+        "proyecto": 7,
+        "material": 20,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "8.90",
+        "fecha": "2026-10-04"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 48,
     "fields": {
-      "proyecto": 7,
-      "material": 18,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "46.00",
-      "fecha": "2026-10-16"
+        "proyecto": 7,
+        "material": 18,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "46.00",
+        "fecha": "2026-10-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 49,
     "fields": {
-      "proyecto": 7,
-      "material": 5,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "18.50",
-      "precio_unitario": "3.40",
-      "fecha": "2026-09-29"
+        "proyecto": 7,
+        "material": 5,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "18.50",
+        "precio_unitario": "3.40",
+        "fecha": "2026-09-29"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 50,
     "fields": {
-      "proyecto": 7,
-      "material": 6,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "22.50",
-      "precio_unitario": "2.60",
-      "fecha": "2026-09-28"
+        "proyecto": 7,
+        "material": 6,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "22.50",
+        "precio_unitario": "2.60",
+        "fecha": "2026-09-28"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 51,
     "fields": {
-      "proyecto": 7,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-05"
+        "proyecto": 7,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-05"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 52,
+    "fields": {
+        "proyecto": 7,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-10"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 53,
+    "fields": {
+        "proyecto": 7,
+        "material": 1,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-18"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 54,
+    "fields": {
+        "proyecto": 7,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-10-21"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 55,
     "fields": {
-      "proyecto": 7,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-17"
+        "proyecto": 7,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-17"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 56,
     "fields": {
-      "proyecto": 8,
-      "material": 37,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "1890.00",
-      "fecha": "2026-07-06"
+        "proyecto": 8,
+        "material": 37,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "1890.00",
+        "fecha": "2026-07-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 57,
     "fields": {
-      "proyecto": 8,
-      "material": 11,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "0.90",
-      "fecha": "2026-07-05"
+        "proyecto": 8,
+        "material": 11,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "0.90",
+        "fecha": "2026-07-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 58,
     "fields": {
-      "proyecto": 8,
-      "material": 10,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "2.40",
-      "fecha": "2026-07-21"
+        "proyecto": 8,
+        "material": 10,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "2.40",
+        "fecha": "2026-07-21"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 59,
     "fields": {
-      "proyecto": 8,
-      "material": 24,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "9.50",
-      "fecha": "2026-06-19"
+        "proyecto": 8,
+        "material": 24,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "9.50",
+        "fecha": "2026-06-19"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 60,
     "fields": {
-      "proyecto": 8,
-      "material": 3,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "25.00",
-      "precio_unitario": "2.10",
-      "fecha": "2026-07-15"
+        "proyecto": 8,
+        "material": 3,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "25.00",
+        "precio_unitario": "2.10",
+        "fecha": "2026-07-15"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 61,
     "fields": {
-      "proyecto": 8,
-      "material": 19,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "11.50",
-      "fecha": "2026-07-03"
+        "proyecto": 8,
+        "material": 19,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "11.50",
+        "fecha": "2026-07-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 62,
     "fields": {
-      "proyecto": 8,
-      "material": 14,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "118.00",
-      "fecha": "2026-06-18"
+        "proyecto": 8,
+        "material": 14,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "118.00",
+        "fecha": "2026-06-18"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 63,
     "fields": {
-      "proyecto": 8,
-      "material": 41,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-07-12"
+        "proyecto": 8,
+        "material": 41,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-07-12"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 64,
+    "fields": {
+        "proyecto": 8,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-07-04"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 65,
+    "fields": {
+        "proyecto": 8,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "22.00",
+        "fecha": "2026-06-29"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 66,
     "fields": {
-      "proyecto": 8,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-07-08"
+        "proyecto": 8,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-07-08"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 67,
     "fields": {
-      "proyecto": 9,
-      "material": 4,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "27.50",
-      "precio_unitario": "2.90",
-      "fecha": "2026-10-11"
+        "proyecto": 9,
+        "material": 4,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "27.50",
+        "precio_unitario": "2.90",
+        "fecha": "2026-10-11"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 68,
     "fields": {
-      "proyecto": 9,
-      "material": 31,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "38.00",
-      "fecha": "2026-10-01"
+        "proyecto": 9,
+        "material": 31,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "38.00",
+        "fecha": "2026-10-01"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 69,
+    "fields": {
+        "proyecto": 9,
+        "material": 1,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-09-29"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 70,
+    "fields": {
+        "proyecto": 9,
+        "material": 1,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-11"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 71,
+    "fields": {
+        "proyecto": 9,
+        "material": 1,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-21"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 72,
     "fields": {
-      "proyecto": 9,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-11"
+        "proyecto": 9,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-11"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 73,
     "fields": {
-      "proyecto": 10,
-      "material": 7,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "7.50",
-      "fecha": "2026-10-30"
+        "proyecto": 10,
+        "material": 7,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "7.50",
+        "fecha": "2026-10-30"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 74,
     "fields": {
-      "proyecto": 10,
-      "material": 15,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "245.00",
-      "fecha": "2026-10-21"
+        "proyecto": 10,
+        "material": 15,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "245.00",
+        "fecha": "2026-10-21"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 75,
     "fields": {
-      "proyecto": 10,
-      "material": 28,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "24.00",
-      "precio_unitario": "1.45",
-      "fecha": "2026-10-13"
+        "proyecto": 10,
+        "material": 28,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "24.00",
+        "precio_unitario": "1.45",
+        "fecha": "2026-10-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 76,
     "fields": {
-      "proyecto": 10,
-      "material": 14,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "118.00",
-      "fecha": "2026-10-26"
+        "proyecto": 10,
+        "material": 14,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "118.00",
+        "fecha": "2026-10-26"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 77,
+    "fields": {
+        "proyecto": 10,
+        "material": 2,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-02"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 78,
+    "fields": {
+        "proyecto": 10,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-09"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 79,
     "fields": {
-      "proyecto": 10,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-11"
+        "proyecto": 10,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-11"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 80,
+    "fields": {
+        "proyecto": 10,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-10"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 81,
     "fields": {
-      "proyecto": 11,
-      "material": 25,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "15.00",
-      "precio_unitario": "9.80",
-      "fecha": "2026-11-15"
+        "proyecto": 11,
+        "material": 25,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "15.00",
+        "precio_unitario": "9.80",
+        "fecha": "2026-11-15"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 82,
     "fields": {
-      "proyecto": 11,
-      "material": 26,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "12.50",
-      "precio_unitario": "1.10",
-      "fecha": "2026-11-16"
+        "proyecto": 11,
+        "material": 26,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "12.50",
+        "precio_unitario": "1.10",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 83,
+    "fields": {
+        "proyecto": 11,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-15"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 84,
     "fields": {
-      "proyecto": 11,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 11,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 85,
+    "fields": {
+        "proyecto": 11,
+        "material": 2,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-14"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 86,
+    "fields": {
+        "proyecto": 11,
+        "material": 2,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-16"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 87,
     "fields": {
-      "proyecto": 12,
-      "material": 19,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "11.50",
-      "fecha": "2026-11-06"
+        "proyecto": 12,
+        "material": 19,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "11.50",
+        "fecha": "2026-11-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 88,
     "fields": {
-      "proyecto": 12,
-      "material": 18,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "46.00",
-      "fecha": "2026-11-05"
+        "proyecto": 12,
+        "material": 18,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "46.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 89,
     "fields": {
-      "proyecto": 12,
-      "material": 16,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-11-07"
+        "proyecto": 12,
+        "material": 16,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-11-07"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 90,
+    "fields": {
+        "proyecto": 12,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-10"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 91,
     "fields": {
-      "proyecto": 12,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-09"
+        "proyecto": 12,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-09"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 92,
     "fields": {
-      "proyecto": 12,
-      "material": 41,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-31"
+        "proyecto": 12,
+        "material": 41,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-31"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 93,
     "fields": {
-      "proyecto": 12,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-14"
+        "proyecto": 12,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 94,
     "fields": {
-      "proyecto": 13,
-      "material": 21,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "690.00",
-      "fecha": "2026-10-17"
+        "proyecto": 13,
+        "material": 21,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "690.00",
+        "fecha": "2026-10-17"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 95,
     "fields": {
-      "proyecto": 13,
-      "material": 6,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "16.50",
-      "precio_unitario": "2.60",
-      "fecha": "2026-10-17"
+        "proyecto": 13,
+        "material": 6,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "16.50",
+        "precio_unitario": "2.60",
+        "fecha": "2026-10-17"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 96,
+    "fields": {
+        "proyecto": 13,
+        "material": 2,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-09-22"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 97,
+    "fields": {
+        "proyecto": 13,
+        "material": 1,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-09-11"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 98,
     "fields": {
-      "proyecto": 13,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-14"
+        "proyecto": 13,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 99,
     "fields": {
-      "proyecto": 14,
-      "material": 28,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "11.50",
-      "precio_unitario": "1.45",
-      "fecha": "2026-10-02"
+        "proyecto": 14,
+        "material": 28,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "11.50",
+        "precio_unitario": "1.45",
+        "fecha": "2026-10-02"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 100,
     "fields": {
-      "proyecto": 14,
-      "material": 32,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "11.80",
-      "fecha": "2026-10-01"
+        "proyecto": 14,
+        "material": 32,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "11.80",
+        "fecha": "2026-10-01"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 101,
     "fields": {
-      "proyecto": 14,
-      "material": 6,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "22.00",
-      "precio_unitario": "2.60",
-      "fecha": "2026-10-02"
+        "proyecto": 14,
+        "material": 6,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "22.00",
+        "precio_unitario": "2.60",
+        "fecha": "2026-10-02"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 102,
     "fields": {
-      "proyecto": 14,
-      "material": 27,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "20.50",
-      "precio_unitario": "0.95",
-      "fecha": "2026-10-03"
+        "proyecto": 14,
+        "material": 27,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "20.50",
+        "precio_unitario": "0.95",
+        "fecha": "2026-10-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 103,
     "fields": {
-      "proyecto": 14,
-      "material": 41,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-01"
+        "proyecto": 14,
+        "material": 41,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-01"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 104,
+    "fields": {
+        "proyecto": 14,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-02"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 105,
+    "fields": {
+        "proyecto": 14,
+        "material": 2,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-10-02"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 106,
     "fields": {
-      "proyecto": 14,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-03"
+        "proyecto": 14,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 107,
     "fields": {
-      "proyecto": 14,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-01"
+        "proyecto": 14,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-01"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 108,
     "fields": {
-      "proyecto": 14,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-03"
+        "proyecto": 14,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 109,
     "fields": {
-      "proyecto": 15,
-      "material": 3,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "26.50",
-      "precio_unitario": "2.10",
-      "fecha": "2026-07-12"
+        "proyecto": 15,
+        "material": 3,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "26.50",
+        "precio_unitario": "2.10",
+        "fecha": "2026-07-12"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 110,
     "fields": {
-      "proyecto": 15,
-      "material": 41,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-07-17"
+        "proyecto": 15,
+        "material": 41,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-07-17"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 111,
+    "fields": {
+        "proyecto": 15,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-07-14"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 112,
     "fields": {
-      "proyecto": 15,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-07-22"
+        "proyecto": 15,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-07-22"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 113,
+    "fields": {
+        "proyecto": 15,
+        "material": 2,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-07-15"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 114,
     "fields": {
-      "proyecto": 15,
-      "material": 41,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-07-12"
+        "proyecto": 15,
+        "material": 41,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-07-12"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 115,
     "fields": {
-      "proyecto": 15,
-      "material": 41,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-07-08"
+        "proyecto": 15,
+        "material": 41,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-07-08"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 116,
     "fields": {
-      "proyecto": 16,
-      "material": 25,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "21.50",
-      "precio_unitario": "9.80",
-      "fecha": "2026-10-25"
+        "proyecto": 16,
+        "material": 25,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "21.50",
+        "precio_unitario": "9.80",
+        "fecha": "2026-10-25"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 117,
     "fields": {
-      "proyecto": 16,
-      "material": 19,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "11.50",
-      "fecha": "2026-10-09"
+        "proyecto": 16,
+        "material": 19,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "11.50",
+        "fecha": "2026-10-09"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 118,
     "fields": {
-      "proyecto": 16,
-      "material": 26,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "18.50",
-      "precio_unitario": "1.10",
-      "fecha": "2026-10-26"
+        "proyecto": 16,
+        "material": 26,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "18.50",
+        "precio_unitario": "1.10",
+        "fecha": "2026-10-26"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 119,
     "fields": {
-      "proyecto": 16,
-      "material": 10,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "2.40",
-      "fecha": "2026-11-01"
+        "proyecto": 16,
+        "material": 10,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "2.40",
+        "fecha": "2026-11-01"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 120,
     "fields": {
-      "proyecto": 16,
-      "material": 41,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-06"
+        "proyecto": 16,
+        "material": 41,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 121,
     "fields": {
-      "proyecto": 16,
-      "material": 41,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-10"
+        "proyecto": 16,
+        "material": 41,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-10"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 122,
     "fields": {
-      "proyecto": 16,
-      "material": 41,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-10-25"
+        "proyecto": 16,
+        "material": 41,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-10-25"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 123,
     "fields": {
-      "proyecto": 17,
-      "material": 25,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "20.50",
-      "precio_unitario": "9.80",
-      "fecha": "2026-11-13"
+        "proyecto": 17,
+        "material": 25,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "20.50",
+        "precio_unitario": "9.80",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 124,
     "fields": {
-      "proyecto": 17,
-      "material": 16,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-11-12"
+        "proyecto": 17,
+        "material": 16,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-11-12"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 125,
     "fields": {
-      "proyecto": 17,
-      "material": 35,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "210.00",
-      "fecha": "2026-11-05"
+        "proyecto": 17,
+        "material": 35,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "210.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 126,
+    "fields": {
+        "proyecto": 17,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-19"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 127,
+    "fields": {
+        "proyecto": 17,
+        "material": 1,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-27"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 128,
     "fields": {
-      "proyecto": 17,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-13"
+        "proyecto": 17,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 129,
     "fields": {
-      "proyecto": 18,
-      "material": 26,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "7.50",
-      "precio_unitario": "1.10",
-      "fecha": "2026-11-09"
+        "proyecto": 18,
+        "material": 26,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "7.50",
+        "precio_unitario": "1.10",
+        "fecha": "2026-11-09"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 130,
     "fields": {
-      "proyecto": 18,
-      "material": 36,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "1250.00",
-      "fecha": "2026-10-31"
+        "proyecto": 18,
+        "material": 36,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "1250.00",
+        "fecha": "2026-10-31"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 131,
     "fields": {
-      "proyecto": 18,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-11"
+        "proyecto": 18,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-11"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 132,
     "fields": {
-      "proyecto": 18,
-      "material": 42,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-05"
+        "proyecto": 18,
+        "material": 42,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 133,
     "fields": {
-      "proyecto": 18,
-      "material": 42,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-09"
+        "proyecto": 18,
+        "material": 42,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-09"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 134,
     "fields": {
-      "proyecto": 18,
-      "material": 41,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-01"
+        "proyecto": 18,
+        "material": 41,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-01"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 135,
+    "fields": {
+        "proyecto": 18,
+        "material": 1,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-14"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 136,
     "fields": {
-      "proyecto": 19,
-      "material": 34,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "145.00",
-      "fecha": "2026-10-16"
+        "proyecto": 19,
+        "material": 34,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "145.00",
+        "fecha": "2026-10-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 137,
     "fields": {
-      "proyecto": 19,
-      "material": 34,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "145.00",
-      "fecha": "2026-10-16"
+        "proyecto": 19,
+        "material": 34,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "145.00",
+        "fecha": "2026-10-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 138,
     "fields": {
-      "proyecto": 19,
-      "material": 17,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "32.00",
-      "fecha": "2026-10-31"
+        "proyecto": 19,
+        "material": 17,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "32.00",
+        "fecha": "2026-10-31"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 139,
     "fields": {
-      "proyecto": 19,
-      "material": 23,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "19.00",
-      "fecha": "2026-10-16"
+        "proyecto": 19,
+        "material": 23,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "19.00",
+        "fecha": "2026-10-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 140,
     "fields": {
-      "proyecto": 19,
-      "material": 42,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-24"
+        "proyecto": 19,
+        "material": 42,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-24"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 141,
+    "fields": {
+        "proyecto": 19,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-10-12"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 142,
     "fields": {
-      "proyecto": 20,
-      "material": 17,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "32.00",
-      "fecha": "2026-11-05"
+        "proyecto": 20,
+        "material": 17,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "32.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 143,
     "fields": {
-      "proyecto": 20,
-      "material": 16,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-11-05"
+        "proyecto": 20,
+        "material": 16,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 144,
     "fields": {
-      "proyecto": 20,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-12"
+        "proyecto": 20,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-12"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 145,
+    "fields": {
+        "proyecto": 20,
+        "material": 1,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-06"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 146,
     "fields": {
-      "proyecto": 21,
-      "material": 17,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "32.00",
-      "fecha": "2026-11-06"
+        "proyecto": 21,
+        "material": 17,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "32.00",
+        "fecha": "2026-11-06"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 147,
     "fields": {
-      "proyecto": 21,
-      "material": 15,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "245.00",
-      "fecha": "2026-11-14"
+        "proyecto": 21,
+        "material": 15,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "245.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 148,
     "fields": {
-      "proyecto": 21,
-      "material": 36,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "5.00",
-      "precio_unitario": "1250.00",
-      "fecha": "2026-10-20"
+        "proyecto": 21,
+        "material": 36,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "5.00",
+        "precio_unitario": "1250.00",
+        "fecha": "2026-10-20"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 149,
+    "fields": {
+        "proyecto": 21,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-14"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 150,
     "fields": {
-      "proyecto": 21,
-      "material": 42,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-01"
+        "proyecto": 21,
+        "material": 42,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-01"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 151,
     "fields": {
-      "proyecto": 21,
-      "material": 42,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-12"
+        "proyecto": 21,
+        "material": 42,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-12"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 152,
     "fields": {
-      "proyecto": 22,
-      "material": 39,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "640.00",
-      "fecha": "2026-06-20"
+        "proyecto": 22,
+        "material": 39,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "640.00",
+        "fecha": "2026-06-20"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 153,
     "fields": {
-      "proyecto": 22,
-      "material": 35,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "210.00",
-      "fecha": "2026-06-19"
+        "proyecto": 22,
+        "material": 35,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "210.00",
+        "fecha": "2026-06-19"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 154,
+    "fields": {
+        "proyecto": 22,
+        "material": 2,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-06-19"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 155,
     "fields": {
-      "proyecto": 22,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-06-19"
+        "proyecto": 22,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-06-19"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 156,
+    "fields": {
+        "proyecto": 22,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-06-19"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 157,
     "fields": {
-      "proyecto": 23,
-      "material": 22,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "4100.00",
-      "fecha": "2026-10-11"
+        "proyecto": 23,
+        "material": 22,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "4100.00",
+        "fecha": "2026-10-11"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 158,
     "fields": {
-      "proyecto": 23,
-      "material": 36,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "1250.00",
-      "fecha": "2026-10-03"
+        "proyecto": 23,
+        "material": 36,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "1250.00",
+        "fecha": "2026-10-03"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 159,
     "fields": {
-      "proyecto": 23,
-      "material": 16,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "1320.00",
-      "fecha": "2026-10-08"
+        "proyecto": 23,
+        "material": 16,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "1320.00",
+        "fecha": "2026-10-08"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 160,
+    "fields": {
+        "proyecto": 23,
+        "material": 2,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-09-28"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 161,
     "fields": {
-      "proyecto": 23,
-      "material": 42,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "1.50",
-      "precio_unitario": "50.00",
-      "fecha": "2026-09-13"
+        "proyecto": 23,
+        "material": 42,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "50.00",
+        "fecha": "2026-09-13"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 162,
+    "fields": {
+        "proyecto": 23,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-09-10"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 163,
     "fields": {
-      "proyecto": 23,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-09-16"
+        "proyecto": 23,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-09-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 164,
     "fields": {
-      "proyecto": 23,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-09-30"
+        "proyecto": 23,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-09-30"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 165,
     "fields": {
-      "proyecto": 23,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-09-23"
+        "proyecto": 23,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-09-23"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 166,
     "fields": {
-      "proyecto": 24,
-      "material": 21,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "690.00",
-      "fecha": "2026-10-28"
+        "proyecto": 24,
+        "material": 21,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "690.00",
+        "fecha": "2026-10-28"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 167,
     "fields": {
-      "proyecto": 24,
-      "material": 25,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "6.50",
-      "precio_unitario": "9.80",
-      "fecha": "2026-11-05"
+        "proyecto": 24,
+        "material": 25,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "6.50",
+        "precio_unitario": "9.80",
+        "fecha": "2026-11-05"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 168,
+    "fields": {
+        "proyecto": 24,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.50",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-05"
+    }
+},
+{
+    "model": "gestion.consumo",
+    "pk": 169,
+    "fields": {
+        "proyecto": 24,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-02"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 170,
     "fields": {
-      "proyecto": 24,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-10-25"
+        "proyecto": 24,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-10-25"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 171,
     "fields": {
-      "proyecto": 25,
-      "material": 13,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "64.00",
-      "fecha": "2026-11-16"
+        "proyecto": 25,
+        "material": 13,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "64.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 172,
     "fields": {
-      "proyecto": 25,
-      "material": 5,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "3.40",
-      "fecha": "2026-11-15"
+        "proyecto": 25,
+        "material": 5,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "3.40",
+        "fecha": "2026-11-15"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 173,
     "fields": {
-      "proyecto": 25,
-      "material": 10,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "2.40",
-      "fecha": "2026-11-16"
+        "proyecto": 25,
+        "material": 10,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "2.40",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 174,
+    "fields": {
+        "proyecto": 25,
+        "material": 1,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-14"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 175,
     "fields": {
-      "proyecto": 25,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-14"
+        "proyecto": 25,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 176,
     "fields": {
-      "proyecto": 25,
-      "material": 41,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-14"
+        "proyecto": 25,
+        "material": 41,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 177,
     "fields": {
-      "proyecto": 26,
-      "material": 12,
-      "trabajador": [
-        "tomeu"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "1.20",
-      "fecha": "2026-11-13"
+        "proyecto": 26,
+        "material": 12,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "1.20",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 178,
     "fields": {
-      "proyecto": 26,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-16"
+        "proyecto": 26,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 179,
+    "fields": {
+        "proyecto": 26,
+        "material": 2,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "28.00",
+        "fecha": "2026-11-15"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 180,
     "fields": {
-      "proyecto": 26,
-      "material": 41,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "8.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-13"
+        "proyecto": 26,
+        "material": 41,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "8.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 181,
     "fields": {
-      "proyecto": 26,
-      "material": 41,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-13"
+        "proyecto": 26,
+        "material": 41,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-13"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 182,
     "fields": {
-      "proyecto": 26,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 26,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 183,
     "fields": {
-      "proyecto": 26,
-      "material": 41,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-15"
+        "proyecto": 26,
+        "material": 41,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-15"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 184,
     "fields": {
-      "proyecto": 27,
-      "material": 10,
-      "trabajador": [
-        "miquel"
-      ],
-      "cantidad": "2.00",
-      "precio_unitario": "2.40",
-      "fecha": "2026-11-16"
+        "proyecto": 27,
+        "material": 10,
+        "trabajador": [
+            "miquel"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "2.40",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 185,
     "fields": {
-      "proyecto": 27,
-      "material": 7,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "7.50",
-      "fecha": "2026-11-16"
+        "proyecto": 27,
+        "material": 7,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "7.50",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 186,
     "fields": {
-      "proyecto": 27,
-      "material": 42,
-      "trabajador": [
-        "laura"
-      ],
-      "cantidad": "1.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 27,
+        "material": 42,
+        "trabajador": [
+            "laura"
+        ],
+        "cantidad": "1.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 187,
     "fields": {
-      "proyecto": 27,
-      "material": 41,
-      "trabajador": [
-        "aina"
-      ],
-      "cantidad": "6.00",
-      "precio_unitario": "30.00",
-      "fecha": "2026-11-14"
+        "proyecto": 27,
+        "material": 41,
+        "trabajador": [
+            "aina"
+        ],
+        "cantidad": "6.00",
+        "precio_unitario": "30.00",
+        "fecha": "2026-11-14"
     }
-  },
-  {
+},
+{
+    "model": "gestion.consumo",
+    "pk": 188,
+    "fields": {
+        "proyecto": 27,
+        "material": 1,
+        "trabajador": [
+            "tomeu"
+        ],
+        "cantidad": "2.00",
+        "precio_unitario": "22.00",
+        "fecha": "2026-11-16"
+    }
+},
+{
     "model": "gestion.consumo",
     "pk": 189,
     "fields": {
-      "proyecto": 27,
-      "material": 42,
-      "trabajador": [
-        "joan"
-      ],
-      "cantidad": "4.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-16"
+        "proyecto": 27,
+        "material": 42,
+        "trabajador": [
+            "joan"
+        ],
+        "cantidad": "4.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-16"
     }
-  },
-  {
+},
+{
     "model": "gestion.consumo",
     "pk": 190,
     "fields": {
-      "proyecto": 27,
-      "material": 42,
-      "trabajador": [
-        "xisco"
-      ],
-      "cantidad": "3.00",
-      "precio_unitario": "50.00",
-      "fecha": "2026-11-15"
+        "proyecto": 27,
+        "material": 42,
+        "trabajador": [
+            "xisco"
+        ],
+        "cantidad": "3.00",
+        "precio_unitario": "50.00",
+        "fecha": "2026-11-15"
     }
-  }
+},
+{
+    "model": "gestion.cita",
+    "pk": 1,
+    "fields": {
+        "proyecto": 1,
+        "fecha": "2026-11-16",
+        "hora": "16:00:00",
+        "motivo": "Revisión",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 2,
+    "fields": {
+        "proyecto": 2,
+        "fecha": "2026-11-16",
+        "hora": "16:00:00",
+        "motivo": "Puesta en marcha",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 3,
+    "fields": {
+        "proyecto": 2,
+        "fecha": "2026-11-16",
+        "hora": "16:00:00",
+        "motivo": "Visita técnica",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 4,
+    "fields": {
+        "proyecto": 4,
+        "fecha": "2026-12-13",
+        "hora": "09:00:00",
+        "motivo": "Puesta en marcha",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 5,
+    "fields": {
+        "proyecto": 9,
+        "fecha": "2026-12-12",
+        "hora": "10:30:00",
+        "motivo": "Revisión",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 6,
+    "fields": {
+        "proyecto": 10,
+        "fecha": "2026-11-26",
+        "hora": "09:00:00",
+        "motivo": "Entrega",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 7,
+    "fields": {
+        "proyecto": 11,
+        "fecha": "2026-12-17",
+        "hora": null,
+        "motivo": "Puesta en marcha",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 8,
+    "fields": {
+        "proyecto": 12,
+        "fecha": "2026-12-07",
+        "hora": "09:00:00",
+        "motivo": "Entrega",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 9,
+    "fields": {
+        "proyecto": 17,
+        "fecha": "2026-12-04",
+        "hora": "16:00:00",
+        "motivo": "Revisión",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 10,
+    "fields": {
+        "proyecto": 18,
+        "fecha": "2026-12-10",
+        "hora": "10:30:00",
+        "motivo": "Revisión",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.cita",
+    "pk": 11,
+    "fields": {
+        "proyecto": 20,
+        "fecha": "2026-12-11",
+        "hora": "09:00:00",
+        "motivo": "Revisión",
+        "creada_por": [
+            "oficina"
+        ]
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 1,
+    "fields": {
+        "proyecto": 2,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Aparcar en la calle de atrás: la entrada es estrecha.",
+        "fecha": "2026-11-16T10:42:59.374"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 2,
+    "fields": {
+        "proyecto": 5,
+        "autor": [
+            "miquel"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.451"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 3,
+    "fields": {
+        "proyecto": 6,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.476"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 4,
+    "fields": {
+        "proyecto": 6,
+        "autor": [
+            "joan"
+        ],
+        "texto": "El cliente pide no empezar antes de las 9:00.",
+        "fecha": "2026-11-16T10:42:59.478"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 5,
+    "fields": {
+        "proyecto": 7,
+        "autor": [
+            "miquel"
+        ],
+        "texto": "Falta un racor de 1\" para terminar.",
+        "fecha": "2026-11-16T10:42:59.498"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 6,
+    "fields": {
+        "proyecto": 7,
+        "autor": [
+            "laura"
+        ],
+        "texto": "Avisar antes de cortar el agua.",
+        "fecha": "2026-11-16T10:42:59.500"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 7,
+    "fields": {
+        "proyecto": 13,
+        "autor": [
+            "miquel"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.661"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 8,
+    "fields": {
+        "proyecto": 13,
+        "autor": [
+            "xisco"
+        ],
+        "texto": "Aparcar en la calle de atrás: la entrada es estrecha.",
+        "fecha": "2026-11-16T10:42:59.663"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 9,
+    "fields": {
+        "proyecto": 15,
+        "autor": [
+            "laura"
+        ],
+        "texto": "El cliente pide no empezar antes de las 9:00.",
+        "fecha": "2026-11-16T10:42:59.713"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 10,
+    "fields": {
+        "proyecto": 15,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Las llaves están en el buzón de la entrada.",
+        "fecha": "2026-11-16T10:42:59.716"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 11,
+    "fields": {
+        "proyecto": 16,
+        "autor": [
+            "xisco"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.740"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 12,
+    "fields": {
+        "proyecto": 16,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Las llaves están en el buzón de la entrada.",
+        "fecha": "2026-11-16T10:42:59.742"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 13,
+    "fields": {
+        "proyecto": 17,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Aparcar en la calle de atrás: la entrada es estrecha.",
+        "fecha": "2026-11-16T10:42:59.768"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 14,
+    "fields": {
+        "proyecto": 18,
+        "autor": [
+            "miquel"
+        ],
+        "texto": "Las llaves están en el buzón de la entrada.",
+        "fecha": "2026-11-16T10:42:59.793"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 15,
+    "fields": {
+        "proyecto": 19,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Aparcar en la calle de atrás: la entrada es estrecha.",
+        "fecha": "2026-11-16T10:42:59.818"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 16,
+    "fields": {
+        "proyecto": 21,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Las llaves están en el buzón de la entrada.",
+        "fecha": "2026-11-16T10:42:59.857"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 17,
+    "fields": {
+        "proyecto": 21,
+        "autor": [
+            "xisco"
+        ],
+        "texto": "Falta un racor de 1\" para terminar.",
+        "fecha": "2026-11-16T10:42:59.860"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 18,
+    "fields": {
+        "proyecto": 22,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.884"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 19,
+    "fields": {
+        "proyecto": 22,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.886"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 20,
+    "fields": {
+        "proyecto": 23,
+        "autor": [
+            "oficina"
+        ],
+        "texto": "Las llaves están en el buzón de la entrada.",
+        "fecha": "2026-11-16T10:42:59.906"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 21,
+    "fields": {
+        "proyecto": 23,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Falta un racor de 1\" para terminar.",
+        "fecha": "2026-11-16T10:42:59.909"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 22,
+    "fields": {
+        "proyecto": 24,
+        "autor": [
+            "tomeu"
+        ],
+        "texto": "Hay que volver a revisar la presión en una semana.",
+        "fecha": "2026-11-16T10:42:59.939"
+    }
+},
+{
+    "model": "gestion.nota",
+    "pk": 23,
+    "fields": {
+        "proyecto": 24,
+        "autor": [
+            "aina"
+        ],
+        "texto": "Aparcar en la calle de atrás: la entrada es estrecha.",
+        "fecha": "2026-11-16T10:42:59.942"
+    }
+}
 ]
