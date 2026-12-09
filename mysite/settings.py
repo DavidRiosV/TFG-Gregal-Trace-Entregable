@@ -142,3 +142,7 @@ AUTH_USER_MODEL = 'gestion.Usuario'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'index'
 LOGOUT_REDIRECT_URL = 'login'
+
+# Enlace .ics del calendario de Outlook publicado (apartado Calendario de Oficina).
+# Quien tenga el enlace ve el calendario, por eso va en el .env y no aquí.
+OUTLOOK_ICS_URL = env('OUTLOOK_ICS_URL', default='')

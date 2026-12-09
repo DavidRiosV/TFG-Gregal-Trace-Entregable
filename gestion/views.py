@@ -1,17 +1,20 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import urlencode
 
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.models import Group
-from django.db.models import Count, F, Max, Min, Q, Sum
+from django.db import transaction
+from django.db.models import Count, DecimalField, ExpressionWrapper, F, Max, Min, ProtectedError, Q, Sum
+from django.db.models.functions import ExtractMonth, TruncWeek
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
-from .forms import (AlbaranForm, CategoriaForm, CitaForm, ConsumoForm, HorasForm, MaterialForm, NotaForm,
-                    ProyectoForm, RegistroForm, TipoForm, UrgenciaForm)
+from .calendario import descargar_ics, dias_del_evento, leer_eventos, url_outlook_web
+from .forms import (AlbaranForm, CategoriaForm, CitaForm, ConsumoForm, EmpleadoForm, HorasForm, MaterialForm, NotaForm,
+                    ProyectoForm, TipoForm, UrgenciaForm)
 from .models import (Albaran, Categoria, Cita, Consumo, Material, Nota, Oficina, Operario, Proyecto, Tipo, Usuario,
                      buscar_materiales, horas_texto, sin_tildes)
 
@@ -279,6 +282,7 @@ def detalle_proyecto(request, pk):
         for consumo in consumos:
             coste_total += consumo.total()
         contexto['coste_total'] = coste_total
+        contexto['graficos'] = graficos_proyecto(proyecto)
     return render(request, 'gestion/detalle_proyecto.html', contexto)
 
 @permission_required('gestion.add_proyecto')
@@ -849,32 +853,341 @@ def tipo_eliminar(request, pk):
     return redirect('lista_tipos')
 
 
-def registrar_usuario(request):
-    # Si ya ha iniciado sesión no tiene sentido registrarse
-    if request.user.is_authenticated:
-        return redirect('index')
+# ---------------------------------------------------------------------------
+# Empleados (solo Oficina): alta, edición y baja de las cuentas de la aplicación.
+# Desde el Hito 4 sustituye al registro abierto: ya nadie se crea la cuenta él mismo.
+# ---------------------------------------------------------------------------
+# Grupo de permisos de cada rol (grupos.json)
+GRUPOS_ROL = {Usuario.OPERARIO: 'Operarios', Usuario.OFICINA: 'Oficina'}
+# Apartados de la lista: la palabra de la URL (?rol=operarios) y el rol que filtra
+ROLES_EN_URL = {'operarios': Usuario.OPERARIO, 'oficina': Usuario.OFICINA}
 
-    if request.method == 'POST':
-        formulario = RegistroForm(request.POST)
-        if formulario.is_valid():
-            user = formulario.save()
-            # Según el rol elegido se crea un modelo u otro y se mete en su grupo de permisos
-            rol = int(formulario.cleaned_data.get('rol'))
-            if rol == Usuario.OPERARIO:
-                operario = Operario.objects.create(usuario=user)
-                operario.save()
-                grupo = Group.objects.get(name='Operarios')
-                grupo.user_set.add(user)
-            elif rol == Usuario.OFICINA:
-                oficina = Oficina.objects.create(usuario=user)
-                oficina.save()
-                grupo = Group.objects.get(name='Oficina')
-                grupo.user_set.add(user)
-            # Entra directamente sin tener que hacer login
-            login(request, user)
-            messages.success(request, f'Bienvenido, {user.first_name}. Tu cuenta de operario ya está creada.')
-            return redirect('index')
+
+def guardar_empleado(formulario):
+    """Guarda el usuario, su perfil (Operario u Oficina) y su grupo de permisos en una sola
+    transacción: si falla cualquier paso (por ejemplo, no existe el grupo), se deshace todo
+    y no se queda un usuario a medias que puede entrar pero no tiene permisos."""
+    with transaction.atomic():
+        empleado = formulario.save()
+        # Perfil: el de su rol. Si ha cambiado de rol, se quita el otro
+        if empleado.rol == Usuario.OFICINA:
+            Operario.objects.filter(usuario=empleado).delete()
+            Oficina.objects.get_or_create(usuario=empleado)
+        else:
+            Oficina.objects.filter(usuario=empleado).delete()
+            Operario.objects.get_or_create(usuario=empleado)
+        # Grupo de permisos: get() lanza Group.DoesNotExist si no existe, y eso deshace la transacción
+        grupo = Group.objects.get(name=GRUPOS_ROL[empleado.rol])
+        empleado.groups.remove(*Group.objects.filter(name__in=GRUPOS_ROL.values()))
+        empleado.groups.add(grupo)
+    return empleado
+
+
+def empleados_gestionables():
+    # El administrador (superusuario) no se toca desde aquí, solo desde /admin
+    return Usuario.objects.filter(is_superuser=False)
+
+
+@permission_required('gestion.view_usuario')
+def lista_empleados(request):
+    empleados = empleados_gestionables().annotate(
+        num_apuntes=Count('consumos', distinct=True),
+        ultimo_apunte=Max('consumos__fecha'),
+    )
+    # Cuántos hay de cada rol, para los botones de arriba (una consulta con GROUP BY)
+    por_rol = {fila['rol']: fila['n'] for fila in empleados_gestionables().values('rol').annotate(n=Count('id')).order_by()}
+
+    rol_actual = request.GET.get('rol', '')
+    if rol_actual in ROLES_EN_URL:
+        empleados = empleados.filter(rol=ROLES_EN_URL[rol_actual])
     else:
-        formulario = RegistroForm()
+        rol_actual = ''
+    busqueda = request.GET.get('q', '').strip()
+    if busqueda:
+        empleados = empleados.filter(Q(first_name__icontains=busqueda) | Q(last_name__icontains=busqueda)
+                                     | Q(username__icontains=busqueda) | Q(email__icontains=busqueda))
 
-    return render(request, 'registration/signup.html', {'formulario': formulario})
+    botones = [{'texto': 'Todos', 'codigo': '', 'n': sum(por_rol.values())},
+               {'texto': 'Operarios', 'codigo': 'operarios', 'n': por_rol.get(Usuario.OPERARIO, 0)},
+               {'texto': 'Oficina', 'codigo': 'oficina', 'n': por_rol.get(Usuario.OFICINA, 0)}]
+    for boton in botones:
+        parametros = {'rol': boton['codigo']} if boton['codigo'] else {}
+        if busqueda:
+            parametros['q'] = busqueda
+        boton['url'] = '?' + urlencode(parametros) if parametros else '?'
+        boton['activo'] = boton['codigo'] == rol_actual
+
+    return render(request, 'gestion/empleados.html', {
+        # Primero los que pueden entrar; los dados de baja, al final
+        'empleados': empleados.order_by('-is_active', 'first_name', 'last_name'),
+        'botones_rol': botones,
+        'rol_actual': rol_actual,
+        'busqueda': busqueda,
+        'seccion': 'empleados',
+        'nav_tipos': datos_menu(),
+    })
+
+
+@permission_required('gestion.add_usuario')
+def empleado_crear(request):
+    if request.method == 'POST':
+        formulario = EmpleadoForm(request.POST)
+        if formulario.is_valid():
+            try:
+                empleado = guardar_empleado(formulario)
+            except Group.DoesNotExist:
+                messages.error(request, 'No se ha creado el empleado: faltan los grupos de permisos. Carga grupos.json (loaddata grupos).')
+            else:
+                messages.success(request, f'{empleado.get_full_name()} ya puede entrar como {empleado.get_rol_display().lower()} con el usuario «{empleado.username}».')
+                if request.POST.get('otro'):
+                    return redirect('empleado_crear')
+                return redirect('lista_empleados')
+    else:
+        # Si se viene desde el apartado «Oficina», el rol ya sale marcado
+        formulario = EmpleadoForm(initial={'rol': ROLES_EN_URL.get(request.GET.get('rol'), Usuario.OPERARIO)})
+    return render(request, 'gestion/empleado_form.html', {
+        'formulario': formulario,
+        'titulo': 'Nuevo empleado',
+        'seccion': 'empleados',
+        'nav_tipos': datos_menu(),
+    })
+
+
+@permission_required('gestion.change_usuario')
+def empleado_editar(request, pk):
+    empleado = get_object_or_404(empleados_gestionables(), pk=pk)
+    es_el_mismo = empleado == request.user
+    if request.method == 'POST':
+        formulario = EmpleadoForm(request.POST, instance=empleado)
+        # Uno mismo no puede quitarse el acceso ni pasarse a Operario: se quedaría sin poder gestionar nada
+        if es_el_mismo and formulario.is_valid():
+            if not formulario.cleaned_data['is_active']:
+                formulario.add_error('is_active', 'No puedes quitarte el acceso a ti mismo.')
+            if formulario.cleaned_data['rol'] != Usuario.OFICINA:
+                formulario.add_error('rol', 'No puedes quitarte el rol de Oficina a ti mismo.')
+        if formulario.is_valid():
+            try:
+                empleado = guardar_empleado(formulario)
+            except Group.DoesNotExist:
+                messages.error(request, 'No se han guardado los cambios: faltan los grupos de permisos. Carga grupos.json (loaddata grupos).')
+            else:
+                if es_el_mismo and formulario.cleaned_data.get('password1'):
+                    # Al cambiar la contraseña Django cierra la sesión; así sigue dentro con la nueva
+                    update_session_auth_hash(request, empleado)
+                messages.success(request, f'Datos de {empleado.get_full_name() or empleado.username} guardados.')
+                return redirect('lista_empleados')
+    else:
+        formulario = EmpleadoForm(instance=empleado)
+    return render(request, 'gestion/empleado_form.html', {
+        'formulario': formulario,
+        'empleado': empleado,
+        'es_el_mismo': es_el_mismo,
+        'num_apuntes': empleado.consumos.count(),
+        'titulo': f'Editar a {empleado.get_full_name() or empleado.username}',
+        'seccion': 'empleados',
+        'nav_tipos': datos_menu(),
+    })
+
+
+@permission_required('gestion.delete_usuario')
+def empleado_eliminar(request, pk):
+    empleado = get_object_or_404(empleados_gestionables(), pk=pk)
+    if request.method == 'POST':
+        nombre = empleado.get_full_name() or empleado.username
+        if empleado == request.user:
+            messages.error(request, 'No puedes eliminar tu propia cuenta.')
+            return redirect('lista_empleados')
+        try:
+            empleado.delete()
+            messages.success(request, f'{nombre} eliminado.')
+        except ProtectedError:
+            # Tiene apuntes o albaranes (on_delete=PROTECT): borrarlo haría perderlos
+            messages.error(request, f'{nombre} no se puede eliminar porque tiene apuntes o albaranes. Desmarca «Puede entrar en la aplicación» para darle de baja.')
+            return redirect('empleado_editar', pk=empleado.pk)
+    return redirect('lista_empleados')
+
+
+# ---------------------------------------------------------------------------
+# Calendario (Oficina): el calendario de Outlook de la empresa junto a las citas de los proyectos
+# ---------------------------------------------------------------------------
+DIAS_CALENDARIO = 14
+
+
+@permission_required('gestion.change_proyecto')
+def calendario(request):
+    hoy = date.today()
+    # Primer día que se enseña (?desde=2026-12-14); si no llega o no es una fecha, hoy
+    try:
+        desde = datetime.strptime(request.GET.get('desde', ''), '%Y-%m-%d').date()
+    except ValueError:
+        desde = hoy
+    hasta = desde + timedelta(days=DIAS_CALENDARIO - 1)
+
+    # Qué se ve: todo, solo Outlook o solo las citas de los proyectos
+    ver = request.GET.get('ver', 'todo')
+    if ver not in ('todo', 'outlook', 'citas'):
+        ver = 'todo'
+
+    por_dia = {desde + timedelta(days=numero): [] for numero in range(DIAS_CALENDARIO)}
+
+    error = ''
+    if ver in ('todo', 'outlook'):
+        try:
+            eventos = leer_eventos(descargar_ics())
+        except (OSError, ValueError):
+            # Sin enlace, sin internet o calendario despublicado: se avisa y se siguen viendo las citas
+            eventos = []
+            error = 'Ahora mismo no se puede leer el calendario de Outlook. Se muestran solo las citas de los proyectos.'
+        for evento in eventos:
+            dias = list(dias_del_evento(evento))
+            for numero, dia in enumerate(dias):
+                if dia in por_dia:
+                    # Un evento de varios días sale en cada uno; a partir del segundo, como «todo el día»
+                    con_hora = not evento['todo_el_dia'] and numero == 0
+                    por_dia[dia].append({
+                        'fuente': 'outlook',
+                        'titulo': evento['titulo'] or '(Sin título)',
+                        'lugar': evento['lugar'],
+                        'inicio': evento['inicio'] if con_hora else None,
+                        'fin': evento['fin'] if con_hora and evento['fin'].date() == dia else None,
+                        'varios_dias': f'Día {numero + 1} de {len(dias)}' if len(dias) > 1 else '',
+                        'orden': evento['inicio'].strftime('%H:%M') if con_hora else '',
+                    })
+
+    if ver in ('todo', 'citas'):
+        for cita in Cita.objects.filter(fecha__range=(desde, hasta)).select_related('proyecto'):
+            por_dia[cita.fecha].append({
+                'fuente': 'cita',
+                'titulo': cita.motivo or 'Cita',
+                'proyecto': cita.proyecto,
+                'inicio': cita.hora,
+                'orden': cita.hora.strftime('%H:%M') if cita.hora else '',
+            })
+
+    # Solo los días con algo (y hoy siempre); dentro de cada día, primero lo de todo el día y luego por hora
+    dias = []
+    for dia, elementos in por_dia.items():
+        if elementos or dia == hoy:
+            elementos.sort(key=lambda elemento: elemento['orden'])
+            dias.append({'fecha': dia, 'elementos': elementos, 'es_hoy': dia == hoy})
+
+    def url_desde(fecha):
+        parametros = {'desde': fecha.isoformat()}
+        if ver != 'todo':
+            parametros['ver'] = ver
+        return '?' + urlencode(parametros)
+
+    return render(request, 'gestion/calendario.html', {
+        'dias': dias,
+        'desde': desde,
+        'hasta': hasta,
+        'ver_actual': ver,
+        'error': error,
+        'url_anterior': url_desde(desde - timedelta(days=DIAS_CALENDARIO)),
+        'url_siguiente': url_desde(desde + timedelta(days=DIAS_CALENDARIO)),
+        'url_hoy': url_desde(hoy),
+        'es_desde_hoy': desde == hoy,
+        'url_outlook': url_outlook_web(),
+        'seccion': 'calendario',
+        'nav_tipos': datos_menu(),
+    })
+
+
+# ---------------------------------------------------------------------------
+# Gráficas (Oficina): en qué se va el dinero, con Chart.js.
+# Todo sale de los apuntes: cantidad × precio guardado en el apunte. Las horas son los
+# apuntes cuyo material tiene la unidad «H»; el resto es material.
+# ---------------------------------------------------------------------------
+IMPORTE = ExpressionWrapper(F('cantidad') * F('precio_unitario'), output_field=DecimalField(max_digits=14, decimal_places=2))
+MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+
+
+def gasto_material_y_horas(consumos):
+    """Suma del gasto en material y en horas de unos apuntes (una sola consulta con aggregate)."""
+    totales = consumos.aggregate(
+        gasto_material=Sum(IMPORTE, filter=~Q(material__unidad='H')),
+        gasto_horas=Sum(IMPORTE, filter=Q(material__unidad='H')),
+    )
+    return float(totales['gasto_material'] or 0), float(totales['gasto_horas'] or 0)
+
+
+def graficos_proyecto(proyecto):
+    """Datos de las dos gráficas del detalle: reparto material / horas y gasto de cada semana."""
+    material, horas = gasto_material_y_horas(proyecto.consumos.all())
+    # GROUP BY semana: TruncWeek lleva cada fecha al lunes de su semana
+    semanas = (proyecto.consumos.annotate(semana=TruncWeek('fecha')).values('semana')
+               .annotate(gasto_material=Sum(IMPORTE, filter=~Q(material__unidad='H')),
+                         gasto_horas=Sum(IMPORTE, filter=Q(material__unidad='H')))
+               .order_by('semana'))
+    return {
+        'reparto': {'material': round(material, 2), 'horas': round(horas, 2)},
+        'semanas': [{'semana': f"{fila['semana']:%d/%m}",
+                     'material': round(float(fila['gasto_material'] or 0), 2),
+                     'horas': round(float(fila['gasto_horas'] or 0), 2)} for fila in semanas],
+    }
+
+
+@permission_required('gestion.change_proyecto')
+def estadisticas(request):
+    hoy = date.today()
+    try:
+        anio = int(request.GET.get('anio', hoy.year))
+    except ValueError:
+        anio = hoy.year
+    consumos = Consumo.objects.filter(fecha__year=anio)
+
+    # Cifras del año
+    material, horas = gasto_material_y_horas(consumos)
+    horas_trabajadas = consumos.filter(material__unidad='H').aggregate(n=Sum('cantidad'))['n'] or 0
+
+    # Gasto de cada mes: GROUP BY mes, una fila por mes que tiene apuntes; los demás, a 0
+    por_mes = {fila['mes']: fila for fila in consumos.annotate(mes=ExtractMonth('fecha')).values('mes').annotate(
+        gasto_material=Sum(IMPORTE, filter=~Q(material__unidad='H')),
+        gasto_horas=Sum(IMPORTE, filter=Q(material__unidad='H')),
+    ).order_by()}
+    meses = []
+    for numero, nombre in enumerate(MESES, start=1):
+        fila = por_mes.get(numero, {})
+        meses.append({'mes': nombre,
+                      'material': round(float(fila.get('gasto_material') or 0), 2),
+                      'horas': round(float(fila.get('gasto_horas') or 0), 2)})
+    for mes in meses:
+        mes['total'] = round(mes['material'] + mes['horas'], 2)
+
+    # Los 5 proyectos que más han gastado este año
+    # (el filter va antes del annotate, así la suma solo cuenta los apuntes de ese año)
+    top = (Proyecto.objects.filter(consumos__fecha__year=anio)
+           .annotate(gasto=Sum(F('consumos__cantidad') * F('consumos__precio_unitario'),
+                               output_field=DecimalField(max_digits=14, decimal_places=2)))
+           .order_by('-gasto')[:5])
+    proyectos = []
+    mayor = float(top[0].gasto or 0) if top else 0
+    for proyecto in top:
+        gasto = round(float(proyecto.gasto or 0), 2)
+        # «OBR26005 · Climatización chalet · …» -> código y resto del nombre, para enseñarlos en dos líneas
+        codigo, _, titulo = proyecto.nombre.partition(' · ')
+        if not titulo:
+            codigo, titulo = '', proyecto.nombre
+        proyectos.append({
+            'nombre': proyecto.nombre, 'codigo': codigo, 'titulo': titulo,
+            'tipo': proyecto.get_tipo_display(), 'tipo_codigo': proyecto.tipo, 'gasto': gasto,
+            # Largo de la barra: el que más gasta ocupa el 100 % y el resto, en proporción
+            'porcentaje': max(2, round(gasto * 100 / mayor)) if mayor else 0,
+            'url': reverse('detalle_proyecto', args=[proyecto.pk]),
+        })
+
+    return render(request, 'gestion/estadisticas.html', {
+        'anio': anio,
+        'anio_anterior': anio - 1,
+        'anio_siguiente': anio + 1 if anio < hoy.year else None,
+        'total': material + horas,
+        'material': material,
+        'horas': horas,
+        'horas_trabajadas': horas_texto(horas_trabajadas),
+        'num_proyectos': consumos.values('proyecto').distinct().count(),
+        'meses': meses,
+        'proyectos': proyectos,
+        'graficos': {'meses': meses},
+        'seccion': 'estadisticas',
+        'nav_tipos': datos_menu(),
+    })

@@ -3,7 +3,6 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('registrar/', views.registrar_usuario, name='registrar_usuario'),
     re_path(r'^proyectos/(?P<tipo>obras|intervenciones|mantenimientos)/$', views.lista_proyectos, name='lista_proyectos'),
     path('proyecto/<int:pk>/', views.detalle_proyecto, name='detalle_proyecto'),
     re_path(r'^proyectos/(?P<tipo>obras|intervenciones|mantenimientos)/nuevo/$', views.proyecto_crear, name='proyecto_crear'),
@@ -19,6 +18,10 @@ urlpatterns = [
     path('nota/<int:pk>/eliminar/', views.nota_eliminar, name='nota_eliminar'),
     path('cita/<int:pk>/eliminar/', views.cita_eliminar, name='cita_eliminar'),
     path('albaranes/', views.lista_albaranes, name='lista_albaranes'),
+    # Calendario (Oficina): Outlook + citas de los proyectos
+    path('calendario/', views.calendario, name='calendario'),
+    # Estadísticas de gasto (Oficina), con gráficas de Chart.js
+    path('estadisticas/', views.estadisticas, name='estadisticas'),
     path('albaran/<int:pk>/', views.albaran_ver, name='albaran_ver'),
     path('albaran/<int:pk>/eliminar/', views.albaran_eliminar, name='albaran_eliminar'),
     # Catálogo (Oficina): materiales, familias y tipos
@@ -32,4 +35,9 @@ urlpatterns = [
     path('materiales/tipos/', views.lista_tipos, name='lista_tipos'),
     path('materiales/tipo/<int:pk>/editar/', views.tipo_editar, name='tipo_editar'),
     path('materiales/tipo/<int:pk>/eliminar/', views.tipo_eliminar, name='tipo_eliminar'),
+    # Empleados (solo Oficina): sustituye al registro abierto
+    path('empleados/', views.lista_empleados, name='lista_empleados'),
+    path('empleados/nuevo/', views.empleado_crear, name='empleado_crear'),
+    path('empleado/<int:pk>/editar/', views.empleado_editar, name='empleado_editar'),
+    path('empleado/<int:pk>/eliminar/', views.empleado_eliminar, name='empleado_eliminar'),
 ]

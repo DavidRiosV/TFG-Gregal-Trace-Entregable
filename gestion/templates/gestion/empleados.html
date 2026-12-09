@@ -1,0 +1,92 @@
+{% extends "gestion/principal.html" %}
+
+{% block titulo %}Empleados · Gregal Trace{% endblock %}
+
+{% block contenido %}
+{% url 'index' as url_inicio %}
+<header class="pagina">
+    {% include "gestion/migas.html" with miga_actual="Empleados" %}
+    <div class="pagina__fila">
+        <div>
+            <h1 class="pagina__titulo">Empleados</h1>
+            <p class="pagina__texto">Las cuentas para entrar en la aplicación. Las da de alta Oficina.</p>
+        </div>
+        {% if perms.gestion.add_usuario %}
+            <div class="pagina__acciones">
+                <a class="boton" href="{% url 'empleado_crear' %}{% if rol_actual %}?rol={{ rol_actual }}{% endif %}">{% include "gestion/icono.html" with nombre="mas" %}Nuevo empleado</a>
+            </div>
+        {% endif %}
+    </div>
+</header>
+
+<section class="panel panel--lista">
+    <div class="barra-herramientas">
+        <form class="buscador" method="get" role="search">
+            {% if rol_actual %}<input type="hidden" name="rol" value="{{ rol_actual }}">{% endif %}
+            {% include "gestion/icono.html" with nombre="buscar" %}
+            <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre, usuario o correo">
+            <button type="submit" class="buscador__boton">Buscar</button>
+        </form>
+        <nav class="segmentos" aria-label="Filtrar por rol">
+            {% for boton in botones_rol %}
+                <a href="{{ boton.url }}" class="segmento{% if boton.activo %} segmento--activo{% endif %}"{% if boton.activo %} aria-current="true"{% endif %}>{{ boton.texto }} <span class="segmento__numero">{{ boton.n }}</span></a>
+            {% endfor %}
+        </nav>
+    </div>
+
+    {% if empleados %}
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col" class="num">Apuntes</th>
+                        <th scope="col">Último acceso</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="num"><span class="solo-lector">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for empleado in empleados %}
+                        <tr{% if not empleado.is_active %} class="tabla__fila--baja"{% endif %}>
+                            <td>
+                                <span class="persona">
+                                    <span class="avatar avatar--pequeno" aria-hidden="true">{{ empleado.first_name|default:empleado.username|slice:":1"|upper }}</span>
+                                    <span class="persona__texto">
+                                        <strong>{{ empleado.get_full_name|default:empleado.username }}{% if empleado == user %} (tú){% endif %}</strong>
+                                        <span>{{ empleado.username }}</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td><span class="rol">{{ empleado.get_rol_display }}</span></td>
+                            <td>{% if empleado.email %}<a href="mailto:{{ empleado.email }}">{{ empleado.email }}</a>{% else %}<span class="tabla__nada">—</span>{% endif %}</td>
+                            <td class="num">{{ empleado.num_apuntes }}</td>
+                            <td class="tabla__fecha">{{ empleado.last_login|date:"d/m/Y H:i"|default:"Nunca" }}</td>
+                            <td>{% if empleado.is_active %}<span class="estado-empleado">Activo</span>{% else %}<span class="estado-empleado estado-empleado--baja">De baja</span>{% endif %}</td>
+                            <td class="tabla__acciones">
+                                {% if perms.gestion.change_usuario %}
+                                    <a class="boton-tabla" href="{% url 'empleado_editar' empleado.pk %}" aria-label="Editar a {{ empleado.get_full_name|default:empleado.username }}" title="Editar">{% include "gestion/icono.html" with nombre="editar" %}</a>
+                                {% endif %}
+                                {# Solo se puede eliminar a quien no tiene apuntes, y nunca a uno mismo #}
+                                {% if perms.gestion.delete_usuario and not empleado.num_apuntes and empleado != user %}
+                                    <form method="post" action="{% url 'empleado_eliminar' empleado.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="boton-tabla boton-tabla--peligro" aria-label="Eliminar a {{ empleado.get_full_name|default:empleado.username }}" title="Eliminar" onclick="return confirm('Se eliminará a {{ empleado.get_full_name|default:empleado.username|escapejs }} y ya no podrá entrar.');">{% include "gestion/icono.html" with nombre="borrar" %}</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="vacio"><p>{% if busqueda %}Nadie coincide con «{{ busqueda }}».{% else %}Todavía no hay nadie en este apartado.{% endif %}</p></div>
+    {% endif %}
+    <p class="pagina__texto panel__nota">Quien tiene apuntes no se puede eliminar (se perderían sus horas): edítalo y desmarca «Puede entrar en la aplicación» para darle de baja.</p>
+</section>
+
+{% include "gestion/volver.html" with volver_url=url_inicio volver_texto="Volver al inicio" %}
+{% endblock %}

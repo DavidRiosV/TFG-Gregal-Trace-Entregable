@@ -1656,3 +1656,134 @@ img { display: block; max-width: 100%; }
 .tabla--compacta td { padding: 12px 14px; }
 .tabla--compacta th:first-child,
 .tabla--compacta td:first-child { padding-left: 24px; }
+
+/* ==========================================================
+   Empleados (Oficina): alta, edición y baja de cuentas (Hito 4)
+   ========================================================== */
+/* Nombre con su inicial */
+.persona { display: inline-flex; align-items: center; gap: 10px; }
+.persona__texto { display: flex; flex-direction: column; line-height: 1.3; }
+.persona__texto span { color: var(--texto-suave); font-size: 13px; }
+.avatar--pequeno { width: 34px; height: 34px; flex: none; font-size: 14px; }
+/* Etiqueta del rol */
+.rol { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--verde-suave); color: var(--verde-accion); font-size: 12px; font-weight: 700; white-space: nowrap; }
+/* Activo / De baja */
+.estado-empleado { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.estado-empleado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde-marca); }
+.estado-empleado--baja { color: var(--texto-suave); }
+.estado-empleado--baja::before { background: var(--texto-suave); }
+.tabla__fila--baja td { opacity: .65; }
+.panel__nota { margin: 0; padding: 14px 24px; font-size: 13px; }
+/* Formulario del empleado */
+.grupo-campos { margin: 4px 0 0; padding: 16px; border: 1px solid var(--linea); border-radius: var(--radio-control); }
+.grupo-campos legend { padding: 0 6px; font-size: 14px; font-weight: 700; }
+.casilla { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: var(--radio-control); background: var(--fondo); cursor: pointer; }
+.casilla input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--verde-accion); flex: none; }
+.casilla strong { display: block; font-size: 14px; }
+.casilla .ayuda-campo { margin: 2px 0 0; }
+.panel--peligro { margin-top: 20px; border-color: #F2C9C4; }
+.panel--peligro .pagina__texto { margin: 0 0 14px; }
+.panel__titulo--formulario { margin: 0 0 16px; }
+
+/* ==========================================================
+   Calendario (Oficina): agenda de Outlook + citas de los proyectos (Hito 4)
+   ========================================================== */
+:root { --agenda-outlook: #0F6CBD; --agenda-outlook-suave: #E3EEF8; }
+
+.calendario-nav { display: flex; align-items: center; gap: 8px; }
+.calendario-nav__rango { min-width: 150px; font-weight: 700; text-align: center; }
+.calendario-nav__hoy { display: inline-flex; align-items: center; text-decoration: none; }
+
+.punto-agenda { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
+.punto-agenda--outlook { background: var(--agenda-outlook); }
+.punto-agenda--cita { background: var(--verde-marca); }
+.segmento--activo .punto-agenda { box-shadow: 0 0 0 2px var(--sobre-color); }
+
+.agenda-dia { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-top: 1px solid var(--linea); }
+.agenda-dia:first-of-type { border-top: 0; }
+.agenda-dia--hoy { background: #FAFCF8; }
+.agenda-dia__fecha { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 16px 24px; font-size: 15px; font-weight: 700; }
+.agenda-dia__numero { font-size: 26px; font-weight: 800; line-height: 1; }
+.agenda-dia__texto { display: flex; flex-direction: column; line-height: 1.2; }
+.agenda-dia__texto span { color: var(--texto-suave); font-size: 13px; font-weight: 500; }
+.agenda-dia__hoy { align-self: flex-start; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--verde-accion); color: var(--sobre-color); font-size: 11px; font-style: normal; }
+.agenda-dia--hoy .agenda-dia__numero { color: var(--verde-accion); }
+
+.agenda { margin: 0; padding: 8px 24px 8px 0; list-style: none; }
+.agenda__elemento { display: flex; align-items: stretch; gap: 14px; margin: 6px 0; border-radius: var(--radio-control); border-left: 4px solid var(--agenda-outlook); background: var(--agenda-outlook-suave); }
+.agenda__elemento--cita { border-left-color: var(--verde-marca); background: var(--verde-suave); }
+.agenda__hora { display: flex; flex-direction: column; justify-content: center; flex: none; width: 78px; padding: 10px 0 10px 12px; font-size: 14px; font-weight: 700; }
+.agenda__hora span { color: var(--texto-suave); font-size: 12px; font-weight: 500; }
+.agenda__dia-completo { font-size: 12px; font-style: normal; white-space: nowrap; }
+.agenda__cuerpo { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; padding: 10px 0; color: var(--texto); text-decoration: none; }
+a.agenda__cuerpo:hover .agenda__titulo { color: var(--verde-accion); text-decoration: underline; }
+.agenda__titulo { font-weight: 700; overflow-wrap: anywhere; }
+.agenda__meta { color: var(--texto-suave); font-size: 13px; }
+.agenda__fuente { align-self: center; flex: none; padding-right: 12px; color: var(--texto-suave); font-size: 12px; font-weight: 600; }
+.agenda__vacio { padding: 14px 0; color: var(--texto-suave); }
+
+@media (max-width: 760px) {
+    .agenda-dia { grid-template-columns: 1fr; }
+    .agenda-dia__fecha { padding: 14px 16px 4px; }
+    .agenda { padding: 0 16px 10px; }
+    .agenda__fuente { display: none; }
+    .calendario-nav { width: 100%; justify-content: space-between; }
+    .calendario-nav .boton-tabla { width: 44px; height: 44px; }
+}
+
+/* ==========================================================
+   Gráficas de gasto con Chart.js (Hito 4)
+   ========================================================== */
+.graficas { margin-top: 20px; }
+.graficas__fila { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr); gap: 28px; align-items: start; }
+.grafica { margin: 0; }
+.grafica__titulo { margin: 0 0 10px; color: var(--texto-suave); font-size: 13px; font-weight: 700; }
+.grafica__lienzo { position: relative; height: 260px; }
+.grafica__lienzo--redondo { height: 180px; }
+.grafica__lienzo--ancho { height: 300px; }
+.grafica__leyenda { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.grafica__leyenda li { display: flex; align-items: center; gap: 8px; }
+.grafica__leyenda strong { margin-left: auto; }
+.muestra { width: 12px; height: 12px; flex: none; border-radius: 3px; }
+.muestra--material { background: #2E5E1E; }
+.muestra--horas { background: #0F6CBD; }
+.grafica__tabla { margin-top: 16px; font-size: 14px; }
+.grafica__tabla summary { color: var(--verde-accion); font-weight: 700; cursor: pointer; }
+.grafica__tabla .tabla-contenedor { margin-top: 10px; }
+/* Cuatro cifras del año en una fila (dos en pantallas estrechas) */
+.cifras--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cifras--cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Los proyectos que más gastan: barras en HTML y CSS (nombre completo, sin recortar) */
+.ranking { margin: 4px 0 0; padding: 0; list-style: none; }
+.ranking li + li { border-top: 1px solid var(--linea); }
+.ranking__fila {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1.3fr) minmax(120px, 1fr) 96px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 8px;
+    border-radius: var(--radio-control);
+    color: var(--texto);
+    text-decoration: none;
+}
+.ranking__fila:hover { background: var(--verde-suave); }
+.ranking__fila:focus-visible { outline: none; box-shadow: var(--foco); }
+.ranking__puesto { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fondo); color: var(--texto-suave); font-size: 13px; font-weight: 800; }
+.ranking__nombre { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ranking__codigo { color: var(--texto-suave); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.ranking__tipo { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--verde-suave); color: var(--verde-accion); font-size: 11px; letter-spacing: 0; }
+/* El nombre entero, en dos líneas como mucho */
+.ranking__titulo { display: -webkit-box; overflow: hidden; font-weight: 700; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.ranking__fila:hover .ranking__titulo { color: var(--verde-accion); text-decoration: underline; }
+.ranking__barra { height: 12px; border-radius: 0 4px 4px 0; background: var(--fondo); }
+.ranking__barra span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #2E5E1E; }
+.ranking__importe { font-size: 15px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+    .graficas__fila { grid-template-columns: 1fr; }
+    .grafica__lienzo--ancho, .grafica__lienzo { height: 240px; }
+    .grafica__lienzo--redondo { height: 170px; }
+    .ranking__fila { grid-template-columns: 28px minmax(0, 1fr) auto; row-gap: 8px; }
+    .ranking__barra { grid-column: 2 / -1; grid-row: 2; }
+}

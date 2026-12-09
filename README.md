@@ -16,6 +16,7 @@ Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálog
 | 1 | `hito-1` | Esqueleto: modelo de datos, inicio, listados y detalle de proyectos |
 | 2 | `hito-2` | Login, registro, permisos por rol, sesión, gestión de proyectos y urgencias |
 | 3 | `hito-3` | Apuntes, notas, citas, albaranes, catálogo de materiales y Docker |
+| 4 | `hito-4` | Empleados gestionados por Oficina, calendario de Outlook, gráficas de gasto y tests automáticos |
 
 ## Tecnologías
 
@@ -65,12 +66,34 @@ Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálog
 - La configuración de hosts y base de datos también se lee del `.env` (`ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`).
 - Datos de prueba ampliados con catálogo, apuntes, notas y citas.
 
+## Hito 4 — Versión final
+
+### Empleados (Oficina)
+- Se quita el registro abierto del Hito 2 («Crea tu cuenta de operario»): servía para probar la aplicación, pero en la empresa las cuentas las da Oficina.
+- Nuevo apartado **Empleados**, solo para Oficina: listado con buscador y filtro por rol, alta, edición y eliminación de empleados de los dos roles (Operario y Oficina).
+- El alta y el cambio de rol guardan el usuario, su perfil (Operario u Oficina) y su grupo de permisos dentro de una **transacción** (`transaction.atomic`): si falla un paso, no se guarda nada y no se queda un usuario a medias.
+- No se puede eliminar a quien tiene apuntes o albaranes (`on_delete=PROTECT`): se le da de baja desmarcando «Puede entrar en la aplicación». Nadie puede eliminarse ni quitarse el acceso a sí mismo.
+
+### Calendario (Oficina)
+- El calendario de Outlook de la empresa junto a las citas de los proyectos, de 14 en 14 días, con filtro Todo / Outlook / Citas.
+- Outlook publica el calendario como un enlace `.ics` (formato iCalendar). `gestion/calendario.py` lo descarga con `urllib`, lo lee línea a línea y lo guarda 10 minutos en la caché de Django.
+- El enlace va en el `.env` (`OUTLOOK_ICS_URL`) porque quien lo tiene ve el calendario. Si falta o no responde, la página avisa y sigue mostrando las citas.
+
+### Gráficas de gasto (Oficina)
+- Con **Chart.js** (librería de gráficos cargada desde su CDN solo en las páginas que la usan; `gestion/static/js/graficas.js`).
+- En el detalle de cada proyecto: reparto del gasto entre material y horas, y gasto de cada semana.
+- Apartado **Estadísticas**: cifras del año, gasto de cada mes (material y horas) y los cinco proyectos que más han gastado.
+- Los datos se calculan en el servidor con `aggregate` y `annotate` (cantidad × precio guardado en el apunte) y llegan a JavaScript con `json_script`. Debajo de cada gráfica hay una tabla con los mismos datos.
+
+### Tests
+- Tests automáticos de Empleados, Calendario y Gráficas: `python manage.py test gestion`.
+
 ## Usuarios y permisos
 
 | Rol | Grupo | Qué puede hacer |
 |---|---|---|
 | Operario | `Operarios` | Ver los proyectos, apuntar sus horas, escribir notas, subir albaranes y abrir urgencias |
-| Oficina | `Oficina` | Todo lo anterior y además gestionar proyectos, material, citas, albaranes y el catálogo |
+| Oficina | `Oficina` | Todo lo anterior y además gestionar proyectos, material, citas, albaranes, el catálogo y los empleados, y ver el calendario y las estadísticas |
 | Administrador | superusuario | Panel de administración de Django (`/admin/`) |
 
 Cada vista lleva `@permission_required` y las plantillas solo muestran los botones que el usuario puede usar (`perms`).
@@ -88,7 +111,7 @@ Pon una `SECRET_KEY` propia en el `.env` y después:
     python manage.py loaddata grupos datos_prueba
     python manage.py runserver
 
-- `grupos` crea los grupos `Operarios` y `Oficina` con sus permisos. Sin ellos el registro falla.
+- `grupos` crea los grupos `Operarios` y `Oficina` con sus permisos. Sin ellos no se pueden dar de alta empleados. Si ya los tenías cargados de un hito anterior, vuelve a ejecutar `loaddata grupos` para que Oficina tenga los permisos de Empleados.
 - `datos_prueba` carga un catálogo de ejemplo, proyectos, apuntes, notas y citas inventados, y estos usuarios:
 
 | Rol | Usuario | Contraseña |
@@ -105,6 +128,7 @@ Variables opcionales del `.env`:
 | `ALLOWED_HOSTS` | Direcciones desde las que se abre la web, separadas por comas | `127.0.0.1,localhost,davidrv.pythonanywhere.com` |
 | `CSRF_TRUSTED_ORIGINS` | Webs de confianza para los formularios cuando hay Nginx o HTTPS | vacío |
 | `DATABASE_URL` | Base de datos | `sqlite:///db.sqlite3` |
+| `OUTLOOK_ICS_URL` | Enlace `.ics` del calendario de Outlook (secreto) | vacío |
 
 ## Despliegue con Docker
 

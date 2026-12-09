@@ -1,0 +1,85 @@
+{% extends "gestion/principal.html" %}
+
+{% block titulo %}Estadísticas · Gregal Trace{% endblock %}
+
+{% block contenido %}
+{% url 'index' as url_inicio %}
+<header class="pagina">
+    {% include "gestion/migas.html" with miga_actual="Estadísticas" %}
+    <div class="pagina__fila">
+        <div>
+            <h1 class="pagina__titulo">Estadísticas de {{ anio }}</h1>
+            <p class="pagina__texto">Lo gastado en material y en horas, según los apuntes de cada proyecto.</p>
+        </div>
+        <div class="pagina__acciones">
+            <a class="boton boton--secundario" href="?anio={{ anio_anterior }}">{% include "gestion/icono.html" with nombre="volver" %}{{ anio_anterior }}</a>
+            {% if anio_siguiente %}<a class="boton boton--secundario" href="?anio={{ anio_siguiente }}">{{ anio_siguiente }}{% include "gestion/icono.html" with nombre="siguiente" %}</a>{% endif %}
+        </div>
+    </div>
+</header>
+
+<div class="cifras cifras--cuatro">
+    <div class="cifra cifra--principal">
+        <span class="cifra__valor">{{ total|floatformat:"0g" }} €</span>
+        <span class="cifra__nombre">Gasto del año</span>
+    </div>
+    <div class="cifra">
+        <span class="cifra__valor">{{ material|floatformat:"0g" }} €</span>
+        <span class="cifra__nombre">En material</span>
+    </div>
+    <div class="cifra">
+        <span class="cifra__valor">{{ horas|floatformat:"0g" }} €</span>
+        <span class="cifra__nombre">En horas ({{ horas_trabajadas }})</span>
+    </div>
+    <div class="cifra">
+        <span class="cifra__valor">{{ num_proyectos }}</span>
+        <span class="cifra__nombre">Proyectos con gasto</span>
+    </div>
+</div>
+
+{% if total %}
+<section class="panel graficas">
+    <h2 class="panel__titulo">Gasto de cada mes</h2>
+    <div class="grafica__lienzo grafica__lienzo--ancho"><canvas id="grafica-meses" role="img" aria-label="Gasto de cada mes de {{ anio }} en material y horas"></canvas></div>
+    <details class="grafica__tabla">
+        <summary>Ver los datos en tabla</summary>
+        <div class="tabla-contenedor">
+            <table class="tabla tabla--compacta">
+                <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Material</th><th scope="col" class="num">Horas</th><th scope="col" class="num">Total</th></tr></thead>
+                <tbody>
+                    {% for mes in meses %}
+                        <tr><td>{{ mes.mes }}</td><td class="num">{{ mes.material|floatformat:"2g" }} €</td><td class="num">{{ mes.horas|floatformat:"2g" }} €</td><td class="num">{{ mes.total|floatformat:"2g" }} €</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+</section>
+
+<section class="panel graficas">
+    <h2 class="panel__titulo">Los proyectos que más han gastado</h2>
+    {# Barras hechas con HTML y CSS: cada fila es un enlace al proyecto, con el nombre completo y su importe #}
+    <ol class="ranking">
+        {% for proyecto in proyectos %}
+            <li>
+                <a class="ranking__fila" href="{{ proyecto.url }}">
+                    <span class="ranking__puesto">{{ forloop.counter }}</span>
+                    <span class="ranking__nombre">
+                        {% if proyecto.codigo %}<span class="ranking__codigo">{{ proyecto.codigo }} <span class="ranking__tipo">{{ proyecto.tipo }}</span></span>{% endif %}
+                        <span class="ranking__titulo">{{ proyecto.titulo }}</span>
+                    </span>
+                    <span class="ranking__barra" aria-hidden="true"><span style="width: {{ proyecto.porcentaje }}%"></span></span>
+                    <strong class="ranking__importe">{{ proyecto.gasto|floatformat:"0g" }} €</strong>
+                </a>
+            </li>
+        {% endfor %}
+    </ol>
+</section>
+{{ graficos|json_script:"datos-graficos" }}
+{% include "gestion/graficas_scripts.html" %}
+{% else %}
+<section class="panel"><div class="vacio"><p>No hay apuntes en {{ anio }}.</p></div></section>
+{% endif %}
+
+{% include "gestion/volver.html" with volver_url=url_inicio volver_texto="Volver al inicio" %}
+{% endblock %}

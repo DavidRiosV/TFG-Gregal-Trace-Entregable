@@ -66,6 +66,43 @@
     {% endif %}
 </div>
 
+{# Gráficas del gasto (solo Oficina, que es quien ve los precios) #}
+{% if es_oficina and coste_total %}
+<section class="panel graficas" id="gasto" data-graficos-proyecto>
+    <h2 class="panel__titulo">En qué se ha gastado</h2>
+    <div class="graficas__fila">
+        <figure class="grafica grafica--reparto">
+            <figcaption class="grafica__titulo">Material y horas</figcaption>
+            <div class="grafica__lienzo grafica__lienzo--redondo"><canvas id="grafica-reparto" role="img" aria-label="Reparto del gasto entre material y horas"></canvas></div>
+            <ul class="grafica__leyenda">
+                <li><span class="muestra muestra--material" aria-hidden="true"></span>Material <strong>{{ graficos.reparto.material|floatformat:"2g" }} €</strong></li>
+                <li><span class="muestra muestra--horas" aria-hidden="true"></span>Horas <strong>{{ graficos.reparto.horas|floatformat:"2g" }} €</strong></li>
+            </ul>
+        </figure>
+        <figure class="grafica grafica--semanas">
+            <figcaption class="grafica__titulo">Gasto de cada semana</figcaption>
+            <div class="grafica__lienzo"><canvas id="grafica-semanas" role="img" aria-label="Gasto de cada semana en material y horas"></canvas></div>
+        </figure>
+    </div>
+    {# Los mismos datos en tabla: sin JavaScript, para lectores de pantalla y para ver las cifras exactas #}
+    <details class="grafica__tabla">
+        <summary>Ver los datos en tabla</summary>
+        <div class="tabla-contenedor">
+            <table class="tabla tabla--compacta">
+                <thead><tr><th scope="col">Semana del</th><th scope="col" class="num">Material</th><th scope="col" class="num">Horas</th></tr></thead>
+                <tbody>
+                    {% for semana in graficos.semanas %}
+                        <tr><td>{{ semana.semana }}</td><td class="num">{{ semana.material|floatformat:"2g" }} €</td><td class="num">{{ semana.horas|floatformat:"2g" }} €</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+    {{ graficos|json_script:"datos-graficos" }}
+</section>
+{% include "gestion/graficas_scripts.html" %}
+{% endif %}
+
 {# Citas: Oficina las añade y las quita; los operarios las ven si hay alguna #}
 {% if perms.gestion.add_cita or citas_proximas or citas_pasadas %}
 <section class="panel panel--lista" id="citas">
