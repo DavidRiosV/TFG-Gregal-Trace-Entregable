@@ -45,7 +45,7 @@
                 data: {
                     labels: etiquetas,
                     datasets: [
-                        { label: "Material", data: material, backgroundColor: COLOR_MATERIAL, maxBarThickness: 24, borderRadius: 0, borderSkipped: false },
+                        { label: "Material", data: material, backgroundColor: COLOR_MATERIAL, maxBarThickness: 24, minBarLength: 3, borderRadius: 0, borderSkipped: false },
                         { label: "Horas", data: horas, backgroundColor: COLOR_HORAS, maxBarThickness: 24,
                           borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: false, borderColor: FONDO, borderWidth: { bottom: 2 } }
                     ]

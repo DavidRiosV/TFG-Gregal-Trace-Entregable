@@ -85,7 +85,6 @@
     {% else %}
         <div class="vacio"><p>{% if busqueda %}Nadie coincide con «{{ busqueda }}».{% else %}Todavía no hay nadie en este apartado.{% endif %}</p></div>
     {% endif %}
-    <p class="pagina__texto panel__nota">Quien tiene apuntes no se puede eliminar (se perderían sus horas): edítalo y desmarca «Puede entrar en la aplicación» para darle de baja.</p>
 </section>
 
 {% include "gestion/volver.html" with volver_url=url_inicio volver_texto="Volver al inicio" %}
