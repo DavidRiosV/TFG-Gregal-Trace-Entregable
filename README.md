@@ -17,6 +17,7 @@ Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálog
 | 2 | `hito-2` | Login, registro, permisos por rol, sesión, gestión de proyectos y urgencias |
 | 3 | `hito-3` | Apuntes, notas, citas, albaranes, catálogo de materiales y Docker |
 | 4 | `hito-4` | Empleados gestionados por Oficina, calendario de Outlook, gráficas de gasto y tests automáticos |
+| 5 | `hito-5` | Versión final: menú agrupado como la app de la empresa, modo oscuro, aviso «No tienes permiso» y albaranes de ejemplo |
 
 ## Tecnologías
 
