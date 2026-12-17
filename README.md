@@ -4,7 +4,7 @@ Aplicación web con Django para **Instalaciones Gregal** (Gregal Ingeniería de 
 
 Sirve para que los trabajadores apunten las horas, notas y albaranes de cada obra, intervención o mantenimiento, y para que la oficina apunte el material y controle lo que cuesta cada trabajo.
 
-## Estado: Hito 3 — Segunda versión funcional
+## Estado: Versión final (Hito 5)
 
 Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálogo de materiales para Oficina y despliegue con Docker (Django + Gunicorn + PostgreSQL + Nginx). Versión pública: https://leul.pythonanywhere.com
 
