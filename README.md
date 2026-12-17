@@ -2,11 +2,11 @@
 
 Aplicación web con Django para **Instalaciones Gregal** (Gregal Ingeniería de Instalaciones SL), desarrollada como Proyecto Integrado de 2.º DAW en el IES Polígono Sur por David Ríos Valencia.
 
-Sirve para que los trabajadores registren el material y las horas que gastan en cada obra, intervención o mantenimiento, y para que la oficina controle lo que cuesta cada trabajo.
+Sirve para que los trabajadores apunten las horas, notas y albaranes de cada obra, intervención o mantenimiento, y para que la oficina apunte el material y controle lo que cuesta cada trabajo.
 
 ## Estado: Hito 3 — Segunda versión funcional
 
-Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálogo de materiales para Oficina y despliegue con Docker (Django + Gunicorn + PostgreSQL + Nginx). Los documentos de cada hito están en `docs/`.
+Apuntes de horas y material, notas, citas y albaranes en cada proyecto, catálogo de materiales para Oficina y despliegue con Docker (Django + Gunicorn + PostgreSQL + Nginx). Versión pública: https://leul.pythonanywhere.com
 
 ## Hitos
 
@@ -109,9 +109,11 @@ Pon una `SECRET_KEY` propia en el `.env` y después:
 
     python manage.py migrate
     python manage.py loaddata grupos datos_prueba
+    python manage.py albaranes_prueba
     python manage.py runserver
 
 - `grupos` crea los grupos `Operarios` y `Oficina` con sus permisos. Sin ellos no se pueden dar de alta empleados. Si ya los tenías cargados de un hito anterior, vuelve a ejecutar `loaddata grupos` para que Oficina tenga los permisos de Empleados.
+- `albaranes_prueba` sube unos albaranes en PDF de ejemplo a varios proyectos (los PDF van a `media/`, por eso no están en el fixture).
 - `datos_prueba` carga un catálogo de ejemplo, proyectos, apuntes, notas y citas inventados, y estos usuarios:
 
 | Rol | Usuario | Contraseña |
@@ -125,7 +127,7 @@ Variables opcionales del `.env`:
 
 | Variable | Para qué | Por defecto |
 |---|---|---|
-| `ALLOWED_HOSTS` | Direcciones desde las que se abre la web, separadas por comas | `127.0.0.1,localhost,davidrv.pythonanywhere.com` |
+| `ALLOWED_HOSTS` | Direcciones desde las que se abre la web, separadas por comas | `127.0.0.1,localhost,leul.pythonanywhere.com` |
 | `CSRF_TRUSTED_ORIGINS` | Webs de confianza para los formularios cuando hay Nginx o HTTPS | vacío |
 | `DATABASE_URL` | Base de datos | `sqlite:///db.sqlite3` |
 | `OUTLOOK_ICS_URL` | Enlace `.ics` del calendario de Outlook (secreto) | vacío |
@@ -154,6 +156,7 @@ Requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (en
     copy .env.docker.example .env.docker
     docker compose up -d --build
     docker compose exec web python manage.py loaddata grupos datos_prueba
+    docker compose exec web python manage.py albaranes_prueba
 
 Antes de `docker compose up`, cambia en `.env.docker` la `SECRET_KEY` y la contraseña de PostgreSQL (la misma en `POSTGRES_PASSWORD` y en `DATABASE_URL`). Después abre **http://localhost:8080**.
 
@@ -167,7 +170,7 @@ Antes de `docker compose up`, cambia en `.env.docker` la `SECRET_KEY` y la contr
 - En Docker la web funciona con `DEBUG=False` y los estáticos los sirve Nginx.
 - `.env.docker` tiene claves y no se sube a GitHub.
 - Los albaranes se guardan en el volumen `media` y Nginx no los publica: solo se abren desde la aplicación con la sesión iniciada.
-- La versión pública sigue en PythonAnywhere (https://davidrv.pythonanywhere.com), que no ejecuta contenedores.
+- La versión pública está en PythonAnywhere (https://leul.pythonanywhere.com), que no ejecuta contenedores.
 
 ## Historial
 

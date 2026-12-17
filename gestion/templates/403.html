@@ -1,0 +1,29 @@
+{% extends "gestion/principal.html" %}
+{% load static %}
+{# Aviso cuando alguien con sesión entra en una página para la que no tiene permiso (p. ej. un operario en Estadísticas) #}
+
+{% block titulo %}Sin permiso · Gregal Trace{% endblock %}
+
+{% block clase_body %}pagina-acceso{% endblock %}
+
+{% block cuerpo %}
+<main class="acceso" id="contenido">
+    <section class="acceso__marca">
+        <img src="{% static 'img/logo.png' %}" alt="Logo de Instalaciones Gregal" width="72" height="72">
+        <h1>Gregal Trace</h1>
+    </section>
+
+    <section class="acceso__formulario">
+        <h2>No tienes permiso</h2>
+        <p class="acceso__ayuda">Esta página es solo para Oficina. Si crees que deberías poder entrar, habla con Oficina.</p>
+        {% if perms.gestion.view_proyecto %}
+            <a class="boton boton--ancho" href="{% url 'index' %}">Volver al inicio</a>
+        {% else %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="boton boton--ancho">Cerrar sesión</button>
+            </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

@@ -3,7 +3,7 @@ from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.models import Group
 from django.db import transaction
 from django.db.models import Count, DecimalField, ExpressionWrapper, F, Max, Min, ProtectedError, Q, Sum
@@ -17,6 +17,15 @@ from .forms import (AlbaranForm, CategoriaForm, CitaForm, ConsumoForm, EmpleadoF
                     ProyectoForm, TipoForm, UrgenciaForm)
 from .models import (Albaran, Categoria, Cita, Consumo, Material, Nota, Oficina, Operario, Proyecto, Tipo, Usuario,
                      buscar_materiales, horas_texto, sin_tildes)
+
+
+# Permisos de cada vista. Es el permission_required de Django (Sesiones y Permisos) con una diferencia:
+# sin sesión se va al login, pero quien ya ha entrado y no tiene el permiso (un operario en una página
+# de Oficina) ve el aviso «No tienes permiso» (plantilla 403.html) en vez de volver al login sin saber por qué.
+def permiso_requerido(permiso):
+    def decorador(vista):
+        return login_required(permission_required(permiso, raise_exception=True)(vista))
+    return decorador
 
 
 # Apartados de listado: traduce la palabra de la URL al código guardado en la base de datos
@@ -53,7 +62,7 @@ def proveedores_existentes():
     # Proveedores ya escritos en algún material, para sugerirlos al crear o editar (<datalist>)
     return Material.objects.exclude(proveedor='').values_list('proveedor', flat=True).distinct().order_by('proveedor')
 
-@permission_required('gestion.view_proyecto')
+@permiso_requerido('gestion.view_proyecto')
 def index(request):
     # Guarda en la sesión la hora en que entró por primera vez
     if not 'fecha_inicio' in request.session:
@@ -65,7 +74,7 @@ def index(request):
         'seccion': 'inicio',
     })
 
-@permission_required('gestion.view_proyecto')
+@permiso_requerido('gestion.view_proyecto')
 def lista_proyectos(request, tipo):
     datos_tipo = TIPOS[tipo]
     proyectos = Proyecto.objects.filter(tipo=datos_tipo['codigo'])
@@ -155,7 +164,7 @@ def url_con_filtros(pk, filtros, ancla):
         url += '?' + urlencode(parametros)
     return url + ancla
 
-@permission_required('gestion.view_proyecto')
+@permiso_requerido('gestion.view_proyecto')
 def detalle_proyecto(request, pk):
     proyecto = get_object_or_404(Proyecto.objects.select_related('creado_por'), pk=pk)
     # Recuerda el último proyecto abierto para ofrecerlo en la portada
@@ -285,8 +294,8 @@ def detalle_proyecto(request, pk):
         contexto['graficos'] = graficos_proyecto(proyecto)
     return render(request, 'gestion/detalle_proyecto.html', contexto)
 
-@permission_required('gestion.add_proyecto')
-@permission_required('gestion.change_proyecto')
+@permiso_requerido('gestion.add_proyecto')
+@permiso_requerido('gestion.change_proyecto')
 def proyecto_crear(request, tipo):
     datos_tipo = TIPOS[tipo]
 
@@ -313,7 +322,7 @@ def proyecto_crear(request, tipo):
         'seccion': tipo,
     })
 
-@permission_required('gestion.change_proyecto')
+@permiso_requerido('gestion.change_proyecto')
 def proyecto_editar(request, pk):
     proyecto = get_object_or_404(Proyecto, pk=pk)
 
@@ -339,7 +348,7 @@ def proyecto_editar(request, pk):
         'seccion': slug or 'urgencias',
     })
 
-@permission_required('gestion.delete_proyecto')
+@permiso_requerido('gestion.delete_proyecto')
 def proyecto_eliminar(request, pk):
     proyecto = get_object_or_404(Proyecto, pk=pk)
     # Solo se elimina desde el formulario (POST); si llega por un enlace (GET) vuelve al detalle
@@ -364,7 +373,7 @@ def proyecto_eliminar(request, pk):
     # Si no tiene apartado es que era una urgencia
     return redirect('urgencias')
 
-@permission_required('gestion.change_proyecto')
+@permiso_requerido('gestion.change_proyecto')
 def cambiar_estado(request, pk):
     proyecto = get_object_or_404(Proyecto, pk=pk)
     # Solo cambia si llega por POST (desde el botón); por un enlace (GET) no hace nada
@@ -387,7 +396,7 @@ def cambiar_estado(request, pk):
         proyecto.save()
     return redirect('detalle_proyecto', pk=proyecto.pk)
 
-@permission_required('gestion.add_proyecto')
+@permiso_requerido('gestion.add_proyecto')
 def urgencias(request):
     if request.method == 'POST':
         formulario = UrgenciaForm(request.POST)
@@ -423,7 +432,7 @@ def puede_tocar_apunte(usuario, consumo):
         return True
     return consumo.trabajador == usuario and consumo.material.unidad == 'H'
 
-@permission_required('gestion.change_consumo')
+@permiso_requerido('gestion.change_consumo')
 def consumo_editar(request, pk):
     consumo = get_object_or_404(Consumo.objects.select_related('proyecto', 'material'), pk=pk)
     if not puede_tocar_apunte(request.user, consumo):
@@ -468,7 +477,7 @@ def consumo_editar(request, pk):
     contexto.update(filtros)
     return render(request, 'gestion/consumo_form.html', contexto)
 
-@permission_required('gestion.delete_consumo')
+@permiso_requerido('gestion.delete_consumo')
 def consumo_eliminar(request, pk):
     consumo = get_object_or_404(Consumo.objects.select_related('proyecto', 'material'), pk=pk)
     if request.method == 'POST':
@@ -480,7 +489,7 @@ def consumo_eliminar(request, pk):
             messages.error(request, 'Solo puedes eliminar tus apuntes de horas, y en proyectos que sigan en proceso.')
     return redirect(reverse('detalle_proyecto', args=[consumo.proyecto.pk]) + '#apuntes')
 
-@permission_required('gestion.add_consumo')
+@permiso_requerido('gestion.add_consumo')
 def consumo_repetir(request, pk):
     # Apunta otra vez lo mismo, con fecha de hoy y a nombre de quien lo pulsa
     original = get_object_or_404(Consumo.objects.select_related('proyecto', 'material'), pk=pk)
@@ -500,7 +509,7 @@ def consumo_repetir(request, pk):
 # ---------------------------------------------------------------------------
 # Notas, citas y albaranes de un proyecto
 # ---------------------------------------------------------------------------
-@permission_required('gestion.delete_nota')
+@permiso_requerido('gestion.delete_nota')
 def nota_eliminar(request, pk):
     nota = get_object_or_404(Nota.objects.select_related('proyecto'), pk=pk)
     if request.method == 'POST':
@@ -512,7 +521,7 @@ def nota_eliminar(request, pk):
             messages.error(request, 'Solo puedes eliminar tus propias notas.')
     return redirect(reverse('detalle_proyecto', args=[nota.proyecto.pk]) + '#notas')
 
-@permission_required('gestion.delete_cita')
+@permiso_requerido('gestion.delete_cita')
 def cita_eliminar(request, pk):
     cita = get_object_or_404(Cita.objects.select_related('proyecto'), pk=pk)
     if request.method == 'POST':
@@ -521,7 +530,7 @@ def cita_eliminar(request, pk):
         messages.success(request, f'Cita del {fecha:%d/%m/%Y} eliminada.')
     return redirect(reverse('detalle_proyecto', args=[cita.proyecto.pk]) + '#citas')
 
-@permission_required('gestion.view_albaran')
+@permiso_requerido('gestion.view_albaran')
 def albaran_ver(request, pk):
     # Abre el PDF en el navegador. Pasa por esta vista (y no por una URL pública de /media/)
     # para que solo lo vean usuarios con sesión iniciada
@@ -532,7 +541,7 @@ def albaran_ver(request, pk):
         raise Http404('El PDF de este albarán ya no está en el servidor')
     return FileResponse(archivo, content_type='application/pdf', filename=albaran.nombre_archivo())
 
-@permission_required('gestion.delete_albaran')
+@permiso_requerido('gestion.delete_albaran')
 def albaran_eliminar(request, pk):
     albaran = get_object_or_404(Albaran.objects.select_related('proyecto'), pk=pk)
     if request.method == 'POST':
@@ -543,7 +552,7 @@ def albaran_eliminar(request, pk):
         messages.success(request, f'Albarán «{nombre}» eliminado.')
     return redirect(reverse('detalle_proyecto', args=[albaran.proyecto.pk]) + '#albaranes')
 
-@permission_required('gestion.change_albaran')
+@permiso_requerido('gestion.change_albaran')
 def lista_albaranes(request):
     # Apartado Albaranes de Oficina: los proyectos que tienen albaranes, separados por tipo
     secciones = dict(TIPOS)
@@ -603,7 +612,7 @@ def url_cambiando(request, **cambios):
     parametros = {clave: valor for clave, valor in parametros.items() if valor}
     return '?' + urlencode(parametros)
 
-@permission_required('gestion.change_material')
+@permiso_requerido('gestion.change_material')
 def lista_materiales(request):
     materiales = Material.objects.select_related('categoria', 'tipo')
 
@@ -658,7 +667,7 @@ def lista_materiales(request):
     contexto.update(filtros)
     return render(request, 'gestion/lista_materiales.html', contexto)
 
-@permission_required('gestion.add_material')
+@permiso_requerido('gestion.add_material')
 def material_crear(request):
     if request.method == 'POST':
         formulario = MaterialForm(request.POST)
@@ -681,7 +690,7 @@ def material_crear(request):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.change_material')
+@permiso_requerido('gestion.change_material')
 def material_editar(request, pk):
     material = get_object_or_404(Material, pk=pk)
     if request.method == 'POST':
@@ -702,7 +711,7 @@ def material_editar(request, pk):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.delete_material')
+@permiso_requerido('gestion.delete_material')
 def material_eliminar(request, pk):
     material = get_object_or_404(Material, pk=pk)
     if request.method == 'POST':
@@ -732,7 +741,7 @@ def codigo_categoria(nombre):
             return codigo
     return None
 
-@permission_required('gestion.change_categoria')
+@permiso_requerido('gestion.change_categoria')
 def lista_categorias(request):
     # Crear una familia desde el formulario de la misma página
     if request.method == 'POST':
@@ -759,7 +768,7 @@ def lista_categorias(request):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.change_categoria')
+@permiso_requerido('gestion.change_categoria')
 def categoria_editar(request, pk):
     categoria = get_object_or_404(Categoria, pk=pk)
     if request.method == 'POST':
@@ -779,7 +788,7 @@ def categoria_editar(request, pk):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.delete_categoria')
+@permiso_requerido('gestion.delete_categoria')
 def categoria_eliminar(request, pk):
     categoria = get_object_or_404(Categoria, pk=pk)
     if request.method == 'POST':
@@ -791,7 +800,7 @@ def categoria_eliminar(request, pk):
             messages.success(request, f'Familia «{categoria.nombre}» eliminada.')
     return redirect('lista_categorias')
 
-@permission_required('gestion.change_tipo')
+@permiso_requerido('gestion.change_tipo')
 def lista_tipos(request):
     # Crear un tipo desde el formulario de la misma página
     if request.method == 'POST':
@@ -816,7 +825,7 @@ def lista_tipos(request):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.change_tipo')
+@permiso_requerido('gestion.change_tipo')
 def tipo_editar(request, pk):
     tipo = get_object_or_404(Tipo, pk=pk)
     if request.method == 'POST':
@@ -839,7 +848,7 @@ def tipo_editar(request, pk):
         'seccion': 'materiales',
     })
 
-@permission_required('gestion.delete_tipo')
+@permiso_requerido('gestion.delete_tipo')
 def tipo_eliminar(request, pk):
     tipo = get_object_or_404(Tipo, pk=pk)
     if request.method == 'POST':
@@ -888,7 +897,7 @@ def empleados_gestionables():
     return Usuario.objects.filter(is_superuser=False)
 
 
-@permission_required('gestion.view_usuario')
+@permiso_requerido('gestion.view_usuario')
 def lista_empleados(request):
     empleados = empleados_gestionables().annotate(
         num_apuntes=Count('consumos', distinct=True),
@@ -928,7 +937,7 @@ def lista_empleados(request):
     })
 
 
-@permission_required('gestion.add_usuario')
+@permiso_requerido('gestion.add_usuario')
 def empleado_crear(request):
     if request.method == 'POST':
         formulario = EmpleadoForm(request.POST)
@@ -953,7 +962,7 @@ def empleado_crear(request):
     })
 
 
-@permission_required('gestion.change_usuario')
+@permiso_requerido('gestion.change_usuario')
 def empleado_editar(request, pk):
     empleado = get_object_or_404(empleados_gestionables(), pk=pk)
     es_el_mismo = empleado == request.user
@@ -989,7 +998,7 @@ def empleado_editar(request, pk):
     })
 
 
-@permission_required('gestion.delete_usuario')
+@permiso_requerido('gestion.delete_usuario')
 def empleado_eliminar(request, pk):
     empleado = get_object_or_404(empleados_gestionables(), pk=pk)
     if request.method == 'POST':
@@ -1013,7 +1022,7 @@ def empleado_eliminar(request, pk):
 DIAS_CALENDARIO = 14
 
 
-@permission_required('gestion.change_proyecto')
+@permiso_requerido('gestion.change_proyecto')
 def calendario(request):
     hoy = date.today()
     # Primer día que se enseña (?desde=2026-12-14); si no llega o no es una fecha, hoy
@@ -1127,7 +1136,7 @@ def graficos_proyecto(proyecto):
     }
 
 
-@permission_required('gestion.change_proyecto')
+@permiso_requerido('gestion.change_proyecto')
 def estadisticas(request):
     hoy = date.today()
     try:

@@ -35,9 +35,14 @@ class EmpleadosTest(TestCase):
     def test_operario_no_entra_en_empleados(self):
         self.client.force_login(self.operario)
         for url in [reverse('lista_empleados'), reverse('empleado_crear'), reverse('empleado_editar', args=[self.oficina.pk])]:
+            # Con sesión pero sin permiso: aviso «No tienes permiso» (403), no vuelve al login
             respuesta = self.client.get(url)
-            self.assertEqual(respuesta.status_code, 302)
-            self.assertIn(reverse('login'), respuesta.url)
+            self.assertContains(respuesta, 'No tienes permiso', status_code=403)
+
+    def test_sin_sesion_va_al_login(self):
+        respuesta = self.client.get(reverse('lista_empleados'))
+        self.assertEqual(respuesta.status_code, 302)
+        self.assertIn(reverse('login'), respuesta.url)
 
     def test_oficina_crea_un_operario_con_perfil_y_grupo(self):
         self.client.force_login(self.oficina)
@@ -134,7 +139,7 @@ class CalendarioTest(TestCase):
 
     def test_solo_oficina(self):
         self.client.force_login(self.operario)
-        self.assertEqual(self.client.get(reverse('calendario')).status_code, 302)
+        self.assertEqual(self.client.get(reverse('calendario')).status_code, 403)
 
     def test_sin_enlace_avisa_y_enseña_las_citas(self):
         from datetime import date
@@ -193,6 +198,6 @@ class GraficasTest(TestCase):
 
     def test_operario_no_ve_estadisticas_ni_graficas(self):
         self.client.force_login(self.operario)
-        self.assertEqual(self.client.get(reverse('estadisticas')).status_code, 302)
+        self.assertEqual(self.client.get(reverse('estadisticas')).status_code, 403)
         respuesta = self.client.get(reverse('detalle_proyecto', args=[self.proyecto.pk]))
         self.assertNotContains(respuesta, 'datos-graficos')
