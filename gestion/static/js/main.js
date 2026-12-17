@@ -211,3 +211,58 @@ document.querySelectorAll("[data-zona-pdf]").forEach(function (zona) {
     });
 });
 
+// Botón de modo claro / oscuro (menú lateral y barra del móvil). La elección se guarda en este
+// navegador; mientras no se toque, se sigue el modo del sistema (script en principal.html).
+(function () {
+    var raiz = document.documentElement;
+    var botones = document.querySelectorAll("[data-cambiar-tema]");
+    var barra = document.querySelector('meta[name="theme-color"]');
+
+    function poner(tema) {
+        raiz.dataset.tema = tema;
+        var oscuro = tema === "oscuro";
+        botones.forEach(function (boton) {
+            boton.setAttribute("aria-label", oscuro ? "Activar modo claro" : "Activar modo oscuro");
+            boton.title = oscuro ? "Modo claro" : "Modo oscuro";
+            boton.setAttribute("aria-pressed", oscuro ? "true" : "false");
+            var texto = boton.querySelector("[data-texto-tema]");
+            if (texto) { texto.textContent = oscuro ? "Modo claro" : "Modo oscuro"; }
+        });
+        if (barra) { barra.content = oscuro ? "#0F1C0A" : "#1E3B14"; }
+    }
+
+    botones.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            var nuevo = raiz.dataset.tema === "oscuro" ? "claro" : "oscuro";
+            try { localStorage.setItem("tema", nuevo); } catch (e) {}
+            poner(nuevo);
+        });
+    });
+
+    // Si nunca se ha pulsado el botón, sigue los cambios del sistema
+    var sistema = window.matchMedia("(prefers-color-scheme: dark)");
+    sistema.addEventListener("change", function (evento) {
+        var guardado = null;
+        try { guardado = localStorage.getItem("tema"); } catch (e) {}
+        if (!guardado) { poner(evento.matches ? "oscuro" : "claro"); }
+    });
+
+    poner(raiz.dataset.tema === "oscuro" ? "oscuro" : "claro");
+})();
+
+// ---------- Menús desplegables (el del usuario y los grupos del móvil): se cierran al pulsar fuera ----------
+document.addEventListener("click", function (evento) {
+    document.querySelectorAll("details.usuario-menu[open], details.pestana-grupo[open]").forEach(function (menu) {
+        if (!menu.contains(evento.target)) { menu.open = false; }
+    });
+});
+
+// Barra inferior del móvil (Oficina): al abrir un grupo se cierran los demás
+document.querySelectorAll("details.pestana-grupo").forEach(function (grupo) {
+    grupo.addEventListener("toggle", function () {
+        if (!grupo.open) { return; }
+        document.querySelectorAll("details.pestana-grupo[open]").forEach(function (otro) {
+            if (otro !== grupo) { otro.open = false; }
+        });
+    });
+});

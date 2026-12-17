@@ -4,9 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Color de la barra del móvil: main.js lo cambia según el modo claro u oscuro #}
+    <meta name="theme-color" content="#1E3B14">
+    {% comment %} Modo claro u oscuro antes de pintar la página (evita un parpadeo): el que eligió con el botón
+       del menú (guardado en este navegador) o, si nunca lo ha tocado, el del sistema {% endcomment %}
+    <script>
+        (function () {
+            var tema = null;
+            try { tema = localStorage.getItem("tema"); } catch (e) {}
+            if (tema !== "oscuro" && tema !== "claro") {
+                tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+            }
+            document.documentElement.dataset.tema = tema;
+        })();
+    </script>
     <title>{% block titulo %}Gregal Trace{% endblock %}</title>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=7">
 </head>
 
 <body class="{% block clase_body %}{% endblock %}">
@@ -35,6 +49,6 @@
 
     {% include "gestion/menu_movil.html" %}
 {% endblock %}
-    <script src="{% static 'js/main.js' %}?v=2"></script>
+    <script src="{% static 'js/main.js' %}?v=3"></script>
 </body>
 </html>

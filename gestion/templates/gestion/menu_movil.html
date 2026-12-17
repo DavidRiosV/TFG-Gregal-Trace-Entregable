@@ -1,3 +1,59 @@
+{% comment %} Barra inferior del móvil.
+   Oficina: las mismas secciones que el menú de la web (Inicio, Trabajos, Gestión y Herramientas);
+   cada grupo abre hacia arriba un panel con sus apartados.
+   Oficiales y peones: Inicio, los tipos de trabajo y Urgencia en el centro. {% endcomment %}
+{% if perms.gestion.change_proyecto %}
+<nav class="pestanas pestanas--cuatro" aria-label="Menú">
+    <a class="pestana{% if seccion == 'inicio' %} pestana--activa{% endif %}" href="{% url 'index' %}">
+        {% include "gestion/icono.html" with nombre="inicio" %}<span>Inicio</span>
+    </a>
+
+    <details class="pestana-grupo">
+        <summary class="pestana{% if seccion == 'obras' or seccion == 'intervenciones' or seccion == 'mantenimientos' or seccion == 'urgencias' %} pestana--activa{% endif %}">
+            {% include "gestion/icono.html" with nombre="obras" %}<span>Trabajos</span>
+        </summary>
+        <div class="pestana-grupo__panel">
+            <p class="pestana-grupo__titulo">Trabajos</p>
+            {% for slug, tipo in nav_tipos.items %}
+                <a class="pestana-grupo__enlace{% if seccion == slug %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'lista_proyectos' slug %}">
+                    {% include "gestion/icono.html" with nombre=slug %}<span>{{ tipo.titulo }}</span>
+                    {% if tipo.en_proceso %}<span class="pestana-grupo__numero">{{ tipo.en_proceso }}</span>{% endif %}
+                </a>
+            {% endfor %}
+            <a class="pestana-grupo__enlace{% if seccion == 'urgencias' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'urgencias' %}">{% include "gestion/icono.html" with nombre="urgencias" %}<span>Urgencias</span></a>
+        </div>
+    </details>
+
+    <details class="pestana-grupo">
+        <summary class="pestana{% if seccion == 'materiales' or seccion == 'empleados' or seccion == 'albaranes' %} pestana--activa{% endif %}">
+            {% include "gestion/icono.html" with nombre="materiales" %}<span>Gestión</span>
+        </summary>
+        <div class="pestana-grupo__panel">
+            <p class="pestana-grupo__titulo">Gestión</p>
+            {% if perms.gestion.change_material %}
+                <a class="pestana-grupo__enlace{% if seccion == 'materiales' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'lista_materiales' %}">{% include "gestion/icono.html" with nombre="materiales" %}<span>Materiales</span></a>
+            {% endif %}
+            {% if perms.gestion.view_usuario %}
+                <a class="pestana-grupo__enlace{% if seccion == 'empleados' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'lista_empleados' %}">{% include "gestion/icono.html" with nombre="personas" %}<span>Empleados</span></a>
+            {% endif %}
+            {% if perms.gestion.change_albaran %}
+                <a class="pestana-grupo__enlace{% if seccion == 'albaranes' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'lista_albaranes' %}">{% include "gestion/icono.html" with nombre="albaran" %}<span>Albaranes</span></a>
+            {% endif %}
+        </div>
+    </details>
+
+    <details class="pestana-grupo">
+        <summary class="pestana{% if seccion == 'calendario' or seccion == 'estadisticas' %} pestana--activa{% endif %}">
+            {% include "gestion/icono.html" with nombre="cita" %}<span>Herramientas</span>
+        </summary>
+        <div class="pestana-grupo__panel">
+            <p class="pestana-grupo__titulo">Herramientas</p>
+            <a class="pestana-grupo__enlace{% if seccion == 'calendario' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'calendario' %}">{% include "gestion/icono.html" with nombre="cita" %}<span>Calendario</span></a>
+            <a class="pestana-grupo__enlace{% if seccion == 'estadisticas' %} pestana-grupo__enlace--activo{% endif %}" href="{% url 'estadisticas' %}">{% include "gestion/icono.html" with nombre="grafica" %}<span>Estadísticas</span></a>
+        </div>
+    </details>
+</nav>
+{% else %}
 <nav class="pestanas" aria-label="Menú">
     <a class="pestana{% if seccion == 'inicio' %} pestana--activa{% endif %}" href="{% url 'index' %}">
         {% include "gestion/icono.html" with nombre="inicio" %}<span>Inicio</span>
@@ -13,3 +69,4 @@
         {% endif %}
     {% endfor %}
 </nav>
+{% endif %}

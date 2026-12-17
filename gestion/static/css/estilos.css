@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light;        /* calendarios, desplegables y barras de scroll siguen el tema */
     /* Colores de marca */
     --verde-noche: #1E3B14;      /* menú lateral */
     --verde-marca: #689B41;      /* logotipo, detalles */
@@ -6,6 +7,7 @@
     --verde-suave: #E4EFDA;      /* selección, filas al pasar */
     --fondo: #F4F7F1;            /* fondo de la aplicación */
     --blanco: #FFFFFF;           /* superficies */
+    --sobre-color: #FFFFFF;      /* texto sobre botones y fondos de color */
 
     /* Colores con función */
     --ambar: #D99A00;            /* en proceso y urgencias */
@@ -23,6 +25,7 @@
     --radio-control: 8px;
     --ancho-menu: 248px;
     --sombra-panel: 0 1px 2px rgba(23, 36, 15, 0.06);
+    --sombra-flotante: 0 12px 32px rgba(16, 24, 12, 0.16), 0 2px 6px rgba(16, 24, 12, 0.08);   /* menús desplegables */
     --foco: 0 0 0 3px rgba(104, 155, 65, 0.45);
 }
 
@@ -103,7 +106,7 @@ img { display: block; max-width: 100%; }
     align-items: center;
     gap: 10px;
     padding: 4px 8px;
-    color: var(--blanco);
+    color: var(--sobre-color);
     font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -145,12 +148,12 @@ img { display: block; max-width: 100%; }
     text-decoration: none;
 }
 
-.menu__enlace:hover { background: rgba(255, 255, 255, 0.07); color: var(--blanco); }
+.menu__enlace:hover { background: rgba(255, 255, 255, 0.07); color: var(--sobre-color); }
 
 .menu__enlace--activo,
 .menu__enlace--activo:hover {
     background: var(--verde-marca);
-    color: var(--blanco);
+    color: var(--sobre-color);
 }
 
 .menu__contador {
@@ -159,7 +162,7 @@ img { display: block; max-width: 100%; }
     padding: 1px 8px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.14);
-    color: var(--blanco);
+    color: var(--sobre-color);
     font-size: 12px;
     font-weight: 700;
     text-align: center;
@@ -184,7 +187,7 @@ img { display: block; max-width: 100%; }
     line-height: 1.3;
 }
 
-.menu__persona strong { color: var(--blanco); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu__persona strong { color: var(--sobre-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu__persona span { color: #A9C29A; }
 .menu__usuario form { margin-left: auto; }
 
@@ -197,7 +200,7 @@ img { display: block; max-width: 100%; }
     height: 34px;
     border-radius: 50%;
     background: var(--verde-marca);
-    color: var(--blanco);
+    color: var(--sobre-color);
     font-size: 14px;
     font-weight: 800;
 }
@@ -218,7 +221,7 @@ img { display: block; max-width: 100%; }
     cursor: pointer;
 }
 
-.boton-icono:hover { background: rgba(255, 255, 255, 0.1); color: var(--blanco); }
+.boton-icono:hover { background: rgba(255, 255, 255, 0.1); color: var(--sobre-color); }
 
 /* Barra superior y pestañas: solo en móvil */
 .barra-superior,
@@ -458,7 +461,7 @@ img { display: block; max-width: 100%; }
 
 .segmento:hover { color: var(--texto); background: var(--fondo); }
 .segmento--activo,
-.segmento--activo:hover { background: var(--verde-accion); color: var(--blanco); }
+.segmento--activo:hover { background: var(--verde-accion); color: var(--sobre-color); }
 
 /* ---------- Listados en filas ---------- */
 .filas { margin: 0; padding: 0; list-style: none; }
@@ -634,7 +637,7 @@ img { display: block; max-width: 100%; }
     border: 1px solid var(--verde-accion);
     border-radius: var(--radio-control);
     background: var(--verde-accion);
-    color: var(--blanco);
+    color: var(--sobre-color);
     font: inherit;
     font-weight: 700;
     text-decoration: none;
@@ -802,7 +805,7 @@ img { display: block; max-width: 100%; }
 /* Tipo de hora (Oficial / Pareja) como botones */
 .familia--opcion { display: inline-flex; align-items: center; cursor: pointer; }
 .familia--opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.familia--opcion:has(input:checked) { background: var(--verde-accion); border-color: var(--verde-accion); color: var(--blanco); }
+.familia--opcion:has(input:checked) { background: var(--verde-accion); border-color: var(--verde-accion); color: var(--sobre-color); }
 .familia--opcion:has(input:focus-visible) { box-shadow: var(--foco); }
 .formulario__fila--horas { align-items: end; }
 
@@ -893,7 +896,7 @@ img { display: block; max-width: 100%; }
 .familia:hover { color: var(--texto); border-color: var(--verde-marca); }
 .familia:focus-visible { outline: none; box-shadow: var(--foco); }
 .familia--activa,
-.familia--activa:hover { background: var(--verde-accion); border-color: var(--verde-accion); color: var(--blanco); }
+.familia--activa:hover { background: var(--verde-accion); border-color: var(--verde-accion); color: var(--sobre-color); }
 
 .barra-herramientas--familias .familias { margin: 0; }
 .campo__titulo { font-size: 14px; font-weight: 600; }
@@ -968,7 +971,7 @@ img { display: block; max-width: 100%; }
 .acceso__marca img { border-radius: 50%; background: var(--blanco); }
 
 .acceso__marca h1 {
-    color: var(--blanco);
+    color: var(--sobre-color);
     font-size: 44px;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -1018,7 +1021,7 @@ img { display: block; max-width: 100%; }
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: var(--blanco);
+    color: var(--sobre-color);
     font-size: 20px;
     font-weight: 800;
     text-decoration: none;
@@ -1116,7 +1119,7 @@ img { display: block; max-width: 100%; }
         display: flex;
         align-items: center;
         gap: 10px;
-        color: var(--blanco);
+        color: var(--sobre-color);
         font-weight: 800;
         text-decoration: none;
     }
@@ -1787,3 +1790,168 @@ a.agenda__cuerpo:hover .agenda__titulo { color: var(--verde-accion); text-decora
     .ranking__fila { grid-template-columns: 28px minmax(0, 1fr) auto; row-gap: 8px; }
     .ranking__barra { grid-column: 2 / -1; grid-row: 2; }
 }
+
+/* ---------- Menú lateral agrupado (misma distribución que la app de la empresa) ---------- */
+.menu { gap: 14px; padding: 18px 12px 12px; }
+.menu__marca { font-size: 16px; }
+.menu__lista { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; }
+.menu__grupo {
+    margin: 14px 10px 4px;
+    color: #8EA87D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+.menu__enlace { min-height: 38px; font-size: 14px; }
+.menu__enlace .icono { width: 18px; height: 18px; }
+.menu__enlace--activo,
+.menu__enlace--activo:hover { background: rgba(255, 255, 255, 0.12); color: var(--sobre-color); box-shadow: inset 3px 0 0 var(--verde-marca); }
+.menu__urgencia { min-height: 40px; font-size: 14px; }
+
+/* Menú del usuario (abajo): se despliega hacia arriba */
+.usuario-menu { position: relative; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 10px; }
+.usuario-menu__boton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: var(--radio-control);
+    cursor: pointer;
+    list-style: none;
+}
+.usuario-menu__boton::-webkit-details-marker { display: none; }
+.usuario-menu__boton:hover, .usuario-menu[open] .usuario-menu__boton { background: rgba(255, 255, 255, 0.08); }
+.usuario-menu__flecha { margin-left: auto; color: #A9C29A; transition: transform .15s; }
+.usuario-menu:not([open]) .usuario-menu__flecha { transform: rotate(180deg); }
+.usuario-menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    z-index: 30;
+    padding: 6px;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-panel);
+    background: var(--blanco);
+    color: var(--texto);
+    box-shadow: var(--sombra-flotante);
+}
+.usuario-menu__nota { margin: 4px 8px 6px; color: var(--texto-suave); font-size: 12px; }
+.usuario-menu__opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+.usuario-menu__opcion:hover { background: var(--fondo); }
+.usuario-menu__opcion .icono { width: 18px; height: 18px; color: var(--texto-suave); }
+.usuario-menu form { margin: 0; }
+
+/* ==========================================================
+   Barra inferior del móvil para Oficina: grupos como el menú de la web
+   ========================================================== */
+@media (max-width: 760px) {
+    .pestanas--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pestana-grupo { position: static; display: flex; }
+    .pestana-grupo > summary { flex: 1; list-style: none; cursor: pointer; }
+    .pestana-grupo > summary::-webkit-details-marker { display: none; }
+    .pestana-grupo[open] > summary { color: var(--verde-accion); }
+
+    /* Panel que sube desde la barra con los apartados del grupo */
+    .pestana-grupo__panel {
+        position: fixed;
+        right: 8px;
+        bottom: calc(72px + env(safe-area-inset-bottom));
+        left: 8px;
+        z-index: 31;
+        display: grid;
+        gap: 2px;
+        padding: 10px;
+        border: 1px solid var(--linea);
+        border-radius: 14px;
+        background: var(--blanco);
+        box-shadow: var(--sombra-flotante, 0 12px 32px rgba(23, 36, 15, 0.18));
+    }
+    .pestana-grupo__titulo { margin: 2px 8px 6px; color: var(--texto-suave); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pestana-grupo__enlace {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 12px;
+        border-radius: 10px;
+        color: var(--texto);
+        font-weight: 650;
+        text-decoration: none;
+    }
+    .pestana-grupo__enlace:active, .pestana-grupo__enlace--activo { background: var(--verde-suave); color: var(--verde-accion); }
+    .pestana-grupo__numero { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: var(--fondo); color: var(--texto-suave); font-size: 12px; font-weight: 700; }
+}
+
+/* ==========================================================
+   Modo oscuro (botón del menú; por defecto el del sistema).
+   Solo cambian las variables de color y unos pocos colores fijos.
+   ========================================================== */
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+        --verde-noche: #0F1C0A;
+        --verde-marca: #7DB352;
+        --verde-accion: #4F8C30;
+        --verde-suave: #22331A;
+        --fondo: #0E130C;
+        --blanco: #172013;
+        --ambar-suave: #3A2F10;
+        --rojo: #F0705F;
+        --rojo-suave: #3A1A16;
+        --texto: #E6EDE1;
+        --texto-suave: #A7B59D;
+        --linea: #2C3A25;
+        --sombra-panel: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+:root[data-tema="oscuro"] {
+        --clase-pri: #A6D485;
+        --clase-acc: #8DBCE6;
+        --clase-acc-suave: #1A2A38;
+        --clase-sop: #D9B98C;
+        --clase-sop-suave: #33291C;
+    }
+:root[data-tema="oscuro"] { --agenda-outlook: #6CB4F0; --agenda-outlook-suave: #16263A; }
+:root[data-tema="oscuro"] { --sombra-flotante: 0 12px 32px rgba(0, 0, 0, 0.55); }
+:where(:root[data-tema="oscuro"]) a { color: #8CC566; }
+:where(:root[data-tema="oscuro"]) .fila:hover, :where(:root[data-tema="oscuro"]) .tabla tbody tr:hover td, :where(:root[data-tema="oscuro"]) .opcion-material:hover { background: #1C2717; }
+:where(:root[data-tema="oscuro"]) .barra-herramientas, :where(:root[data-tema="oscuro"]) .tabla th, :where(:root[data-tema="oscuro"]) .lista-materiales__grupo { background: #141C11; }
+:where(:root[data-tema="oscuro"]) .entrada { border-color: #3A4A31; }
+:where(:root[data-tema="oscuro"]) .entrada input::placeholder, :where(:root[data-tema="oscuro"]) .entrada textarea::placeholder { color: #7D8B74; }
+:where(:root[data-tema="oscuro"]) .estado--proceso, :where(:root[data-tema="oscuro"]) .entrega--cerca { color: #E8C062; }
+:where(:root[data-tema="oscuro"]) .estado--terminado { color: #A6D485; }
+:where(:root[data-tema="oscuro"]) .buscador__boton:hover { background: #2B3F22; }
+:where(:root[data-tema="oscuro"]) .boton:hover { background: #5E9E3B; }
+:where(:root[data-tema="oscuro"]) .fila__flecha { color: #6D7F63; }
+:where(:root[data-tema="oscuro"]) .avatar--claro { background: #E6EDE1; color: #0F1C0A; }
+:where(:root[data-tema="oscuro"]) .pestanas-proyecto__barra, :where(:root[data-tema="oscuro"]) .nota-nueva, :where(:root[data-tema="oscuro"]) .subir-albaran { background: #141C11; }
+:where(:root[data-tema="oscuro"]) .albaran:hover { background: #1C2717; }
+:where(:root[data-tema="oscuro"]) .zona-pdf { border-color: #3A4A31; }
+:where(:root[data-tema="oscuro"]) .ordenar:hover, :where(:root[data-tema="oscuro"]) .ordenar--activo, :where(:root[data-tema="oscuro"]) .pestana-proyecto--activa, :where(:root[data-tema="oscuro"]) .pestana-proyecto--activa:hover { color: #A6D485; }
+:where(:root[data-tema="oscuro"]) .pestana-proyecto--activa { border-bottom-color: #7DB352; }
+:where(:root[data-tema="oscuro"]) .pestana-proyecto--activa .pestana-proyecto__numero { color: #A6D485; }
+:where(:root[data-tema="oscuro"]) .albaran__ver, :where(:root[data-tema="oscuro"]) .zona-pdf__icono, :where(:root[data-tema="oscuro"]) .fila__icono { color: #A6D485; }
+:where(:root[data-tema="oscuro"]) .cita-nueva { background: #141C11; }
+:where(:root[data-tema="oscuro"]) .cita__dia { color: #A6D485; }
+:where(:root[data-tema="oscuro"]) .cita--cercana .cita__dia, :where(:root[data-tema="oscuro"]) .cita--cercana .cita__meta strong { color: #E8C062; }
+:where(:root[data-tema="oscuro"]) .agenda-dia--hoy { background: #141C11; }
+:where(:root[data-tema="oscuro"]) .agenda-dia--hoy .agenda-dia__numero { color: #A6D485; }
+:root:not([data-tema="oscuro"]) .boton-tema .icono:last-of-type,
+:root[data-tema="oscuro"] .boton-tema .icono:first-of-type { display: none; }
+:where(:root[data-tema="oscuro"]) .panel--peligro { border-color: #5A2A24; }
+:where(:root[data-tema="oscuro"]) .pestana-grupo__panel { background: #141C11; }

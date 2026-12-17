@@ -13,9 +13,11 @@
         // Colores: verde de la marca para el material y azul para las horas (comprobados para daltonismo)
         var COLOR_MATERIAL = "#2E5E1E";
         var COLOR_HORAS = "#0F6CBD";
-        var TEXTO_SUAVE = "#56664D";
-        var REJILLA = "#E6ECE0";
-        var FONDO = "#FFFFFF";
+        // En modo oscuro: texto, rejilla y fondo con los colores del tema oscuro
+        var oscuro = document.documentElement.dataset.tema === "oscuro";
+        var TEXTO_SUAVE = oscuro ? "#A7B59D" : "#56664D";
+        var REJILLA = oscuro ? "#2C3A25" : "#E6ECE0";
+        var FONDO = oscuro ? "#172013" : "#FFFFFF";
 
         var euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
         var eurosExactos = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
