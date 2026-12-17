@@ -60,7 +60,8 @@
         {% endif %}
     </nav>
 
-    {% if perms.gestion.add_proyecto %}
+    {# Oficina no lo necesita: Urgencias ya está en Trabajos #}
+    {% if perms.gestion.add_proyecto and not perms.gestion.change_proyecto %}
         <a class="menu__urgencia" href="{% url 'urgencias' %}">
             {% include "gestion/icono.html" with nombre="mas" %}
             <span>Nueva urgencia</span>
